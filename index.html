@@ -515,7 +515,7 @@
       </div>
       <div style="display:flex; flex-direction:column; justify-content:center;">
         <p class="hero-desc">
-          Medical device engineer with 3 years of experience in regulated manufacturing and device development, specializing in characterization studies, design verification, and equipment validation. I have led engineering investigations and cost-savings initiatives end-to-end in GMP environments, and am driven by a long-term goal of contributing to early-stage medical device development where technical depth translates directly into patient impact.
+          Medical device engineer with 3.5 years of experience in regulated manufacturing and device development, specializing in characterization studies, design verification, and equipment validation. I have led engineering investigations and cost-savings initiatives end-to-end in GMP environments, and am driven by a long-term goal of contributing to early-stage medical device development where technical depth translates directly into patient impact.
         </p>
         <div class="hero-cta">
           
@@ -640,13 +640,19 @@
         </div>
         <div class="project-card reveal">
           <div class="project-img" style="position:relative; height:220px; overflow:hidden;">
-            <video src="robotic arm servo test.mp4" style="width:100%; height:100%; object-fit:contain; background:#ece6d8;" controls></video>
+            <!-- MAIN BUILD PHOTO: replace this comment with an <img> of the latest build -->
           </div>
           <div class="project-num">P2</div>
           <div class="project-title">4-DOF Robotic Arm</div>
           <p class="project-desc">
             Building a 4 degree-of-freedom robotic arm to develop hands-on hardware design, embedded systems, and mechanical prototyping skills. Currently in the mechanical design phase.
           </p>
+          <p class="project-desc" style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border);">
+            <strong style="color:var(--accent); letter-spacing:.08em; text-transform:uppercase; font-size:12px;">Electronics &amp; Power</strong>
+          </p>
+          <div style="margin:12px 0 4px; height:220px; overflow:hidden; border:1px solid var(--border); background:#ece6d8;">
+            <video src="robotic arm servo test.mp4" style="width:100%; height:100%; object-fit:contain;" controls></video>
+          </div>
           <p class="project-desc" style="margin-top:16px;">
             <strong style="color:var(--text);">Components:</strong>
           </p>
@@ -662,6 +668,139 @@
           <p class="project-desc" style="margin-top:8px;">
             <strong style="color:var(--text);">1.</strong> Sourcing compatible power components required significant research. The servos needed a power distribution block rated for the correct amperage and voltage, which took time to identify. This also required a barrel jack adapter to step down wall AC power to the DC voltage the servos needed, and a screw terminal barrel jack adapter to properly couple the AC adapter to the power distribution block — each component had to be verified for compatibility before the system could be powered safely.
           </p>
+          <p class="project-desc" style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border);">
+            <strong style="color:var(--accent); letter-spacing:.08em; text-transform:uppercase; font-size:12px;">Mechanical Design</strong>
+          </p>
+          <p class="project-desc" style="margin-top:8px;">
+            <strong style="color:var(--text);">Architecture:</strong> All geometry comes from one skeleton part, so changing one length moves every part that follows it.
+          </p>
+          <div style="margin:12px 0 16px; padding:16px; border:1px solid var(--border); background:var(--bg);">
+            <svg viewBox="0 0 640 300" style="width:100%; height:auto; display:block;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One skeleton part drives every part of the arm"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="var(--muted)" stroke-width="1.5"/></marker></defs><path d="M230 64 V82 H80 V98" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><path d="M290 64 V82 H240 V98" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><path d="M350 64 V82 H400 V98" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><path d="M410 64 V82 H560 V98" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><path d="M80 164 V208" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><text x="92" y="190" font-family="Inter,sans-serif" font-size="10" fill="var(--muted)">stands on</text><rect x="170" y="8" width="300" height="56" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/><text x="320.0" y="30" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">arm_skeleton</text><text x="320.0" y="47" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">One part holds every length as a global variable</text><rect x="10" y="100" width="140" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="80.0" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Turret</text><text x="80.0" y="139" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Holds servo 2</text><text x="80.0" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">L_turret 94 mm</text><rect x="170" y="100" width="140" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="240.0" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Upper arm</text><text x="240.0" y="139" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Carries servo 3</text><text x="240.0" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">L_upper 70 mm</text><rect x="330" y="100" width="140" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="400.0" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Forearm</text><text x="400.0" y="139" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Carries servo 4</text><text x="400.0" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">L_fore 70 mm</text><rect x="490" y="100" width="140" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="560.0" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Hand</text><text x="560.0" y="139" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Gripper, SG90</text><text x="560.0" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">L_hand 90 mm</text><rect x="10" y="210" width="140" height="78" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="80.0" y="232" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Base</text><text x="80.0" y="249" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">120 mm plate</text><text x="80.0" y="264" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">8 mm bearing</text><text x="80.0" y="279" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Hangs servo 1</text></svg>
+          </div>
+          <p class="project-desc" style="margin-top:16px;">
+            <strong style="color:var(--text);">Requirements:</strong> The duck sets the payload, and the payload sets the servo and link sizes.
+          </p>
+          <div style="overflow-x:auto; margin:12px 0 16px; border:1px solid var(--border);">
+            <table style="width:100%; border-collapse:collapse;">
+              <thead>
+                <tr>
+                  <th style="padding:8px 10px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; text-align:left; color:var(--muted); border-bottom:1px solid var(--border);">Requirement</th>
+                  <th style="padding:8px 10px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; text-align:left; color:var(--muted); border-bottom:1px solid var(--border);">Value</th>
+                  <th style="padding:8px 10px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; text-align:left; color:var(--muted); border-bottom:1px solid var(--border);">Basis</th>
+                </tr>
+              </thead>
+              <tbody>
+              <tr>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600;">Payload</td>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">80 g, 3 &times; 3 &times; 3 in (76 mm)</td>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">The rubber duck</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600;">Tip mass budget</td>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">120 g</td>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Leaves about 40 g for the hand after the duck</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600;">Gripper jaw opening</td>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">About 90 mm</td>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Clears the 76 mm duck</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600;">Jaw length</td>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">50 to 60 mm</td>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Wraps the duck&rsquo;s body</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600;">Wrist axis to grip point (L_hand)</td>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">90 mm</td>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Jaws, SG90 body and mount</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600;">Upper arm and forearm (L_upper, L_fore)</td>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">70 mm each</td>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Shoulder load about 3.6 kg&middot;cm</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--text); font-weight:600;">Shoulder working limit</td>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--mid);">4.7 kg&middot;cm</td>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--mid);">50% of the MG996R&rsquo;s 9.4 kg&middot;cm stall torque</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="project-desc" style="margin-top:16px;">
+            <strong style="color:var(--text);">Motion preview:</strong> A side view built from the same skeleton lengths (L_turret 94 mm, L_upper 70 mm, L_fore 70 mm, L_hand 90 mm), carrying the 80 g rubber duck payload.
+          </p>
+          <div style="margin:12px 0 16px; padding:16px; border:1px solid var(--border); background:var(--bg);">
+            <svg id="armAnim" viewBox="0 -30 520 330" style="width:100%; height:auto; display:block;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated robotic arm with a swiveling turret holding a rubber duck">
+              <line x1="20" y1="280" x2="500" y2="280" stroke="var(--border)" stroke-width="1"/>
+              <rect x="70" y="268" width="120" height="12" rx="2" fill="var(--surface)" stroke="var(--mid)" stroke-width="1.2"/>
+              <ellipse cx="130" cy="268" rx="42" ry="8" fill="var(--surface)" stroke="var(--mid)" stroke-width="1.2"/>
+              <line id="aPointer" x1="130" y1="268" x2="130" y2="268" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+              <line id="aTurret" x1="130" y1="268" x2="130" y2="167.2" stroke="var(--mid)" stroke-width="14" stroke-linecap="round"/>
+              <line id="aUpper" stroke="var(--accent)" stroke-width="10" stroke-linecap="round"/>
+              <line id="aFore" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+              <g id="aGrip">
+                <rect x="0" y="-13" width="48" height="26" rx="3" fill="var(--surface)" stroke="var(--mid)" stroke-width="1.5"/>
+                <g transform="translate(90,0) rotate(-90)">
+                  <path d="M-34 10 L-44 2 L-30 -4 Z" fill="#d9a521"/>
+                  <ellipse cx="0" cy="8" rx="34" ry="24" fill="#f0c53a" stroke="#c99a1d" stroke-width="1.2"/>
+                  <ellipse cx="-6" cy="10" rx="14" ry="9" fill="#e2b32c"/>
+                  <circle cx="14" cy="-18" r="15" fill="#f0c53a" stroke="#c99a1d" stroke-width="1.2"/>
+                  <path d="M26 -20 L40 -15 L26 -11 Z" fill="#e8742a"/>
+                  <circle cx="19" cy="-22" r="2.2" fill="#2a2a2a"/>
+                </g>
+                <path d="M48 -52 V52" stroke="var(--text)" stroke-width="5" stroke-linecap="round"/>
+                <path d="M48 -47 H108 L114 -39" fill="none" stroke="var(--text)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M48 47 H108 L114 39" fill="none" stroke="var(--text)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <circle id="aJ1" r="7" fill="var(--bg)" stroke="var(--text)" stroke-width="2"/>
+              <circle id="aJ2" r="7" fill="var(--bg)" stroke="var(--text)" stroke-width="2"/>
+              <circle id="aJ3" r="6" fill="var(--bg)" stroke="var(--text)" stroke-width="2"/>
+              <text x="108" y="222" text-anchor="end" font-family="Inter,sans-serif" font-size="10.5" fill="var(--muted)">L_turret 94 mm</text>
+              <text id="tUpper" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--muted)">L_upper</text>
+              <text id="tFore" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--muted)">L_fore</text>
+              <text id="tHand" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--muted)">L_hand</text>
+            </svg>
+            <script>
+            (function(){
+              var S=1.2, sx=130, sy=280-94*S, L1=70*S, L2=70*S;
+              var $=function(i){return document.getElementById(i);};
+              var svg=$('armAnim'), running=true, reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+              function set(el,x1,y1,x2,y2){el.setAttribute('x1',x1);el.setAttribute('y1',y1);el.setAttribute('x2',x2);el.setAttribute('y2',y2);}
+              function dot(el,x,y){el.setAttribute('cx',x);el.setAttribute('cy',y);}
+              function lab(el,x,y,nx,ny){el.setAttribute('x',x+nx*28);el.setAttribute('y',y+ny*28+3);}
+              function draw(t){
+                var r=Math.PI/180;
+                var phi=(40*Math.sin(0.45*t))*r, k=Math.cos(phi);
+                var a1=(55+20*Math.sin(t))*r, a2=a1+(-55+20*Math.sin(1.3*t+1))*r, a3=a2+(-25+15*Math.sin(.8*t+2))*r;
+                var x1=sx+k*L1*Math.cos(a1), y1=sy-L1*Math.sin(a1);
+                var x2=x1+k*L2*Math.cos(a2), y2=y1-L2*Math.sin(a2);
+                var psi=Math.atan2(-Math.sin(a3), k*Math.cos(a3))/r;
+                set($('aUpper'),sx,sy,x1,y1); set($('aFore'),x1,y1,x2,y2);
+                $('aGrip').setAttribute('transform','translate('+x2+','+y2+') rotate('+psi+')');
+                set($('aPointer'),130,268,130+40*k*Math.cos(0)+0,268-8*Math.sin(phi));
+                dot($('aJ1'),sx,sy); dot($('aJ2'),x1,y1); dot($('aJ3'),x2,y2);
+                lab($('tUpper'),(sx+x1)/2,(sy+y1)/2,-Math.sin(a1),-Math.cos(a1));
+                lab($('tFore'),(x1+x2)/2,(y1+y2)/2,-Math.sin(a2),-Math.cos(a2));
+                var pr=psi*r, hx=x2+Math.cos(pr)*24, hy=y2+Math.sin(pr)*24;
+                lab($('tHand'),hx,hy,-Math.sin(pr)*1.1,Math.cos(pr)*1.1);
+              }
+              draw(0);
+              if(reduce) return;
+              var t0=null;
+              function tick(ts){ if(t0===null)t0=ts; if(running) draw((ts-t0)/1000*0.9); requestAnimationFrame(tick); }
+              requestAnimationFrame(tick);
+              if('IntersectionObserver' in window){ new IntersectionObserver(function(e){running=e[0].isIntersecting;}).observe(svg); }
+            })();
+            </script>
+          </div>
+          <!-- MECHANICAL DESIGN PICTURES: add images here, e.g.
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin:12px 0 16px;">
+            <img src="your%20image.png" alt="Description" style="width:100%; border:1px solid var(--border); cursor:zoom-in;" onclick="openLightbox(this.src)">
+          </div>
+          -->
+          <!-- ADD MORE MECHANICAL DESIGN CONTENT HERE -->
           <div class="project-tags">
             <span class="tag">SolidWorks</span>
             <span class="tag">Arduino</span>
@@ -811,22 +950,22 @@
           <div>
             <div class="exp-title">Manufacturing Engineer II</div>
             <ul class="exp-bullets">
-              <li><strong>Led test method development and statistical analysis of 10+ cross-functional characterization studies on an electromechanical spore disc production machine failing for products with outlier biological concentration.</strong> Yielding $250K in annual savings through completion of process validation (OQ/PQ). Improvements include:
+              <li><strong>Led cross-functional root cause investigation and OQ/PQ process validation on an electromechanical biologics production machine producing failed products.</strong> Yielding ~$250K in annual savings. Improvements include (but are not limited to):
                 <ul style="list-style:none; margin-top:8px; padding-left:16px;">
                   <li style="padding:4px 0 4px 16px; font-size:12px; color:var(--mid); position:relative;"><span style="position:absolute;left:0;color:var(--accent);">→</span> Designed (SolidWorks) a biocompatible press-fit alignment fixture to eliminate substrate yaw.</li>
-                  <li style="padding:4px 0 4px 16px; font-size:12px; color:var(--mid); position:relative;"><span style="position:absolute;left:0;color:var(--accent);">→</span> Executed PID adjustments (Ziegler-Nicholas method) to stabilize the electromechanical dispense system.</li>
+                  <li style="padding:4px 0 4px 16px; font-size:12px; color:var(--mid); position:relative;"><span style="position:absolute;left:0;color:var(--accent);">→</span> Executed PID adjustments (using the Ziegler-Nicholas method) to stabilize the electromechanical dispense system flow rate.</li>
                   <li style="padding:4px 0 4px 16px; font-size:12px; color:var(--mid); position:relative;"><span style="position:absolute;left:0;color:var(--accent);">→</span> Optimized nozzle pressure (test method development) to achieve a narrower, controlled spray pattern.</li>
                 </ul>
               </li>
-              <li><strong>Led feasibility study and process validation for a new campaign manufacturing process,</strong> increasing daily production capacity by 200%.
+              <li><strong>Led site-wide campaign manufacturing process initiative for biologics manufacturing:</strong> increasing daily production capacity by 200%.
                 <ul style="list-style:none; margin-top:8px; padding-left:16px;">
-                  <li style="padding:4px 0 4px 16px; font-size:12px; color:var(--mid); position:relative;"><span style="position:absolute;left:0;color:var(--accent);">→</span> Led cross-functional feasibility testing (test method development, execution, statistical analysis, documentation).</li>
-                  <li style="padding:4px 0 4px 16px; font-size:12px; color:var(--mid); position:relative;"><span style="position:absolute;left:0;color:var(--accent);">→</span> Led performance qualification (protocol/report generation, change order process in eQMS).</li>
-                  <li style="padding:4px 0 4px 16px; font-size:12px; color:var(--mid); position:relative;"><span style="position:absolute;left:0;color:var(--accent);">→</span> Executed document redlines (MP, WI, DHR) and conducted operator training.</li>
+                  <li style="padding:4px 0 4px 16px; font-size:12px; color:var(--mid); position:relative;"><span style="position:absolute;left:0;color:var(--accent);">→</span> Led/executed cross-functional feasibility testing (test method development, test execution, statistical analysis, and documentation).</li>
+                  <li style="padding:4px 0 4px 16px; font-size:12px; color:var(--mid); position:relative;"><span style="position:absolute;left:0;color:var(--accent);">→</span> Led/executed performance qualification (protocol/report generation, change order process in eQMS).</li>
+                  <li style="padding:4px 0 4px 16px; font-size:12px; color:var(--mid); position:relative;"><span style="position:absolute;left:0;color:var(--accent);">→</span> Executed document redlines (manufacturing procedure [MP], work instructions [WI], device history record [DHR]) and conducted operator training.</li>
                 </ul>
               </li>
-              <li><strong>Led cross-functional risk assessment for raw material utilization change,</strong> reducing lot scrap rate from 23.1% to 3.5% (~85% reduction), yielding ~$98K in annual savings.</li>
-              <li><strong>Primary sustaining engineering lead for biologics production:</strong> coordinating with third-party vendors to resolve equipment failures (pumps, autoclaves, fridges) and performing GDP audits for manufacturing DHRs and forms.</li>
+              <li><strong>Led cross-functional risk assessment for raw material utilization change,</strong> reducing scrap rate from 23.1% to 3.5% (~85% reduction), yielding ~$98K in annual savings.</li>
+              <li><strong>Primary sustaining engineering lead for biologics production:</strong> coordinating with third-party vendors to resolve and document risk assessments for lab equipment failures (pumps, autoclaves, fridges) and performing GDP audits for manufacturing DHRs and forms.</li>
 </ul>
           </div>
         </div>
@@ -841,8 +980,8 @@
             <ul class="exp-bullets">
               <li><strong>Designed (SolidWorks) and executed design verification testing for new passivated autoclave rack,</strong> increasing usage cases by 20% and eliminating beam deflection.</li>
               <li><strong>Led an R&amp;D VAVE initiative</strong> for consumables packaging tape, achieving a 75% reduction in lead time and $70K in annual savings by evaluating alternatives, conducting ISTA 2A/IATA DGR mechanical stress testing and releasing a comparative analysis report.</li>
-              <li><strong>Investigated 30+ manufacturing nonconformances under a regulated eQMS (21 CFR Part 820, ISO 13485),</strong> saving $100K in scrap and preventing multiple production shutdowns through cross-functional executions of planned deviations, heightened inspections, 100% part inspection, sort/reworks, and product dispositions.</li>
-              <li><strong>Led executions of five IQ/OQ equipment validation protocols</strong> using a Kaye Validator data acquisition system to qualify variable temperature and humidity assets, increasing maximum production capacity by 30%.</li>
+              <li><strong>Investigated 10+ nonconformances under a regulated eQMS (21 CFR Part 820, ISO 13485),</strong> saving $100K in scrap and preventing multiple production shutdowns through cross-functional executions of planned deviations, heightened inspections, 100% part inspection, sort/reworks, and product dispositions.</li>
+              <li><strong>Led six IQ/OQ laboratory equipment validation protocols</strong> using a Kaye Validator data acquisition system to qualify variable temperature and humidity assets, increasing maximum production capacity by 30%.</li>
               <li><strong>Supported electromechanical biological indicator manufacturing</strong> by troubleshooting machine faults, performing robotic arm calibrations, and driving issue resolution through cross-functional production meetings.</li>
 </ul>
           </div>
