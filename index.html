@@ -616,8 +616,141 @@
             Taking a 4 degree-of-freedom robotic arm completely from ideation to prototype, translating voice of customer inputs into formal engineering requirements that will be tested on the final prototype to verify the design meets user needs. All project documentation (parts, spec sheets, videos, and test records) is managed in a design history file on my laptop, which tracks every document relating to the arm. Currently in the middle of mechanical design, finishing the prototype mechanical design.
           </p>
                     <div class="collapse">
+            <button type="button" class="collapse-head" aria-expanded="false"><span>URS (User Requirement Specification) &amp; Traceability Matrix</span><span class="chev">+</span></button>
+            <div class="collapse-body"><div class="collapse-inner">
+          <p class="project-desc" style="margin-top:8px;">
+            <strong style="color:var(--text);">User Requirements Specification:</strong> User needs for the arm, defined by the project owner as the primary user. These drive the engineering requirements, design, and verification testing.
+          </p>
+          <div style="overflow-x:auto; margin:12px 0 16px; border:1px solid var(--border);">
+            <table style="width:100%; border-collapse:collapse;">
+              <thead>
+                <tr>
+                  <th style="padding:8px 10px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; text-align:left; color:var(--muted); border-bottom:1px solid var(--border);">ID</th>
+                  <th style="padding:8px 10px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; text-align:left; color:var(--muted); border-bottom:1px solid var(--border);">User Requirement</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">URS-01</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">The arm shall pick up a rubber duck (80 g, 76 mm cube) and move it between locations.</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">URS-02</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">The arm shall hold the duck securely during movement without dropping it.</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">URS-03</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">The arm shall place the duck repeatably at commanded locations.</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">URS-04</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">The arm shall operate on any flat, level surface without being fastened to it.</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">URS-05</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">The arm shall reach the workspace defined by the current design (about 230 mm from the base axis, TBC).</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">URS-06</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">The arm shall prefer low-cost, readily available parts that meet function. No fixed budget cap.</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">URS-07</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">The arm shall be controllable from a laptop (initial control method).</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">URS-08</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">The arm shall run from a single external power supply.</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">URS-09</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">The arm shall limit its travel to avoid self-collision or damage.</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--text); font-weight:600; white-space:nowrap;">URS-10</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--mid);">The arm shall be serviceable, with parts that can be replaced individually.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="project-desc" style="margin-top:16px;">
+            <strong style="color:var(--text);">Traceability Matrix:</strong> Each user requirement is linked to the engineering requirements that cover it and the planned verification method. Verification is to be performed on the final prototype.
+          </p>
+          <div style="overflow-x:auto; margin:12px 0 16px; border:1px solid var(--border);">
+            <table style="width:100%; border-collapse:collapse;">
+              <thead>
+                <tr>
+                  <th style="padding:8px 10px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; text-align:left; color:var(--muted); border-bottom:1px solid var(--border);">URS</th>
+                  <th style="padding:8px 10px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; text-align:left; color:var(--muted); border-bottom:1px solid var(--border);">Engineering Requirement</th>
+                  <th style="padding:8px 10px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; text-align:left; color:var(--muted); border-bottom:1px solid var(--border);">Verification (Planned)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">URS-01</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">REQ-01 Payload (80 g, 76 mm); REQ-02 Tip mass budget (120 g); REQ-03 Jaw opening (~90 mm); REQ-07 Shoulder working limit (4.7 kg&middot;cm)</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Test: pick up and move the duck along a path. Measure jaw opening. Calculate shoulder load against the limit.</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">URS-02</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">REQ-04 Jaw length (50 to 60 mm); REQ-08 Grip retention of the 80 g duck during motion</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Test: move the duck through the full motion range and confirm it is not dropped.</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">URS-03</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">REQ-09 Return to a commanded position within &plusmn;5 mm</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Test: repeat commanded positions and measure deviation.</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">URS-04</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">REQ-10 No tipping at full extension with the duck; REQ-11 Non-slip feet</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Test: extend fully with the duck and check for tipping. Check for sliding on a smooth surface.</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">URS-05</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">REQ-05 Wrist axis to grip point (90 mm); REQ-06 Upper arm and forearm (70 mm each)</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Inspection: measure reach and compare against the CAD model.</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">URS-06</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">REQ-16 Parts recorded in a bill of materials with cost</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Inspection: review the bill of materials.</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">URS-07</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">REQ-14 Accepts laptop commands over USB serial</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Test: command the arm from a laptop.</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">URS-08</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">REQ-12 Power supply sized above the summed servo stall currents</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Analysis: compare summed stall currents to the supply rating. Test: run on a single supply.</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">URS-09</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">REQ-13 Firmware limits on joint travel</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Test: command out-of-range positions and confirm the limits hold. CAD interference check.</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--text); font-weight:600; white-space:nowrap;">URS-10</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--mid);">REQ-15 Standard fasteners so each part can be replaced individually</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--mid);">Inspection: replace one part without disturbing the others.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+            </div></div>
+          </div>
+          <div class="collapse">
             <button type="button" class="collapse-head" aria-expanded="false"><span>Electronics &amp; Power</span><span class="chev">+</span></button>
             <div class="collapse-body"><div class="collapse-inner">
+          <p class="project-desc" style="margin-top:8px;">
+            <strong style="color:var(--text);">Circuit Design:</strong> Circuit design was the first step in making sure the right servos were selected. It also helped define the power distribution for the arm.
+          </p>
+          <figure style="margin:12px 0 16px;">
+            <img src="circuitdesigner.png" alt="Circuit design for servo selection and power distribution" style="width:100%; border:1px solid var(--border); background:var(--surface); cursor:zoom-in;" onclick="openLightbox('circuitdesigner.png')">
+            <figcaption style="font-size:11px; color:var(--muted); margin-top:6px; line-height:1.5;">Circuit design used to verify servo selection and plan power distribution.</figcaption>
+          </figure>
           <p class="project-desc" style="margin-top:16px;">
             <strong style="color:var(--text);">Components:</strong>
           </p>
@@ -658,6 +791,7 @@
             <table style="width:100%; border-collapse:collapse;">
               <thead>
                 <tr>
+                  <th style="padding:8px 10px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; text-align:left; color:var(--muted); border-bottom:1px solid var(--border);">ID</th>
                   <th style="padding:8px 10px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; text-align:left; color:var(--muted); border-bottom:1px solid var(--border);">Requirement</th>
                   <th style="padding:8px 10px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; text-align:left; color:var(--muted); border-bottom:1px solid var(--border);">Value</th>
                   <th style="padding:8px 10px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; text-align:left; color:var(--muted); border-bottom:1px solid var(--border);">Basis</th>
@@ -665,36 +799,43 @@
               </thead>
               <tbody>
               <tr>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">REQ-01</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600;">Payload</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">80 g, 3 &times; 3 &times; 3 in (76 mm)</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">The rubber duck</td>
               </tr>
               <tr>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">REQ-02</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600;">Tip mass budget</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">120 g</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Leaves about 40 g for the hand after the duck</td>
               </tr>
               <tr>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">REQ-03</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600;">Gripper jaw opening</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">About 90 mm</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Clears the 76 mm duck</td>
               </tr>
               <tr>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">REQ-04</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600;">Jaw length</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">50 to 60 mm</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Wraps the duck&rsquo;s body</td>
               </tr>
               <tr>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">REQ-05</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600;">Wrist axis to grip point (L_hand)</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">90 mm</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Jaws, SG90 body and mount</td>
               </tr>
               <tr>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">REQ-06</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600;">Upper arm and forearm (L_upper, L_fore)</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">70 mm each</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Shoulder load about 3.6 kg&middot;cm</td>
               </tr>
               <tr>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--text); font-weight:600; white-space:nowrap;">REQ-07</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--text); font-weight:600;">Shoulder working limit</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--mid);">4.7 kg&middot;cm</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--mid);">50% of the MG996R&rsquo;s 9.4 kg&middot;cm stall torque</td>
