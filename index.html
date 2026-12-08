@@ -299,6 +299,17 @@
     .collapse:not(.open):hover .collapse-body { max-height:90px; }
     .collapse:not(.open):hover .collapse-body::after { content:""; position:absolute; left:0; right:0; bottom:0; height:60px; background:linear-gradient(transparent, var(--bg)); pointer-events:none; }
     .collapse.open .collapse-body { max-height:6000px; }
+    .flow { display:grid; grid-template-columns:repeat(6,1fr); gap:0; margin:20px 0 8px; padding:20px 8px 16px; border:1px solid var(--border); background:var(--bg); }
+    .flow-step { position:relative; text-align:center; padding:0 6px; }
+    .flow-step:not(:last-child)::after { content:""; position:absolute; top:15px; left:calc(50% + 20px); right:calc(-50% + 20px); height:2px; background:var(--border); }
+    .flow-step.done:not(:last-child)::after { background:var(--accent); }
+    .flow-dot { width:30px; height:30px; margin:0 auto 10px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600; border:2px solid var(--border); color:var(--muted); background:var(--bg); position:relative; z-index:1; }
+    .flow-step.done .flow-dot { background:var(--accent); border-color:var(--accent); color:var(--bg); }
+    .flow-step.now .flow-dot { border-color:var(--accent); color:var(--accent); box-shadow:0 0 0 4px rgba(224,96,95,.18); }
+    .flow-name { font-size:12px; font-weight:600; color:var(--text); line-height:1.35; }
+    .flow-state { font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-top:4px; }
+    .flow-step.now .flow-state { color:var(--accent); }
+    @media (max-width:720px) { .flow { grid-template-columns:repeat(2,1fr); row-gap:20px; } .flow-step::after { display:none; } }
     .project-card {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -613,11 +624,23 @@
           <div class="project-num">P1</div>
           <div class="project-title">4-DOF Robotic Arm</div>
           <p class="project-desc">
-            Taking a 4 degree-of-freedom robotic arm completely from ideation to prototype, translating voice of customer inputs into formal engineering requirements that will be tested on the final prototype to verify the design meets user needs. All project documentation (parts, spec sheets, videos, and test records) is managed in a design history file on my laptop, which tracks every document relating to the arm. Currently in the middle of mechanical design, finishing the prototype mechanical design.
+            I am building this robotic arm to get acquainted with surgical robotics, taking it through the full medtech design process from ideation to a finished prototype. The path runs from voice of customer to a user requirement specification (URS) and requirements traceability matrix (RTM), then simulation, drawings, and 3D printed prototypes. Each prototype is tested to confirm the design meets its requirements, and once a functioning prototype is proven, I will design enclosures and finish the build. All project documentation (parts, spec sheets, videos, and test records) is managed in a design history file on my laptop, which tracks every document relating to the arm.<br><br>
+            <strong style="color:var(--text);">Status:</strong> URS, traceability matrix, and electronics and power design are complete. Currently in the middle of mechanical design, finishing the prototype mechanical design.
           </p>
-                    <div class="collapse">
-            <button type="button" class="collapse-head" aria-expanded="false"><span>URS (User Requirement Specification) &amp; Traceability Matrix</span><span class="chev">+</span></button>
+                    <div class="flow" role="img" aria-label="Design process: Voice of Customer, URS, RTM complete; Simulation and Drawings in progress; 3D Print and Test, Enclosure and Finish upcoming">
+            <div class="flow-step done"><div class="flow-dot">&#10003;</div><div class="flow-name">Voice of Customer</div><div class="flow-state">Complete</div></div>
+            <div class="flow-step done"><div class="flow-dot">&#10003;</div><div class="flow-name">URS</div><div class="flow-state">Complete</div></div>
+            <div class="flow-step done"><div class="flow-dot">&#10003;</div><div class="flow-name">RTM</div><div class="flow-state">Complete</div></div>
+            <div class="flow-step now"><div class="flow-dot">4</div><div class="flow-name">Simulation &amp; Drawings</div><div class="flow-state">In progress</div></div>
+            <div class="flow-step next"><div class="flow-dot">5</div><div class="flow-name">3D Print &amp; Test</div><div class="flow-state">Upcoming</div></div>
+            <div class="flow-step next"><div class="flow-dot">6</div><div class="flow-name">Enclosure &amp; Finish</div><div class="flow-state">Upcoming</div></div>
+          </div>
+          <div class="collapse">
+            <button type="button" class="collapse-head" aria-expanded="false"><span>VoC, URS &amp; RTM</span><span class="chev">+</span></button>
             <div class="collapse-body"><div class="collapse-inner">
+          <p class="project-desc" style="margin-top:8px;">
+            <strong style="color:var(--text);">Voice of Customer (VoC):</strong> The customer is the project owner as the primary user. The need: a robot that can freely move a rubber duck around with no issues. That need was broken down into the user requirements below, covering pickup, secure hold, repeatable placement, and safe, reliable motion.
+          </p>
           <p class="project-desc" style="margin-top:8px;">
             <strong style="color:var(--text);">User Requirements Specification:</strong> User needs for the arm, defined by the project owner as the primary user. These drive the engineering requirements, design, and verification testing.
           </p>
@@ -674,7 +697,7 @@
             </table>
           </div>
           <p class="project-desc" style="margin-top:16px;">
-            <strong style="color:var(--text);">Traceability Matrix:</strong> Each user requirement is linked to the engineering requirements that cover it and the planned verification method. Verification is to be performed on the final prototype.
+            <strong style="color:var(--text);">Requirements Traceability Matrix (RTM):</strong> Each user requirement is linked to the engineering requirements that cover it and the planned verification method. Verification is to be performed on the final prototype.
           </p>
           <div style="overflow-x:auto; margin:12px 0 16px; border:1px solid var(--border);">
             <table style="width:100%; border-collapse:collapse;">
@@ -1108,22 +1131,27 @@
           <div>
             <div class="exp-title">Manufacturing Engineer II</div>
             <ul class="exp-bullets">
-              <li><strong>Led cross-functional root cause investigation and OQ/PQ process validation on an electromechanical biologics production machine producing failed products.</strong> Yielding ~$250K in annual savings. Improvements include (but are not limited to):
+              <li><strong>Co-lead cross-functional root cause investigation and OQ/PQ process validation on an electromechanical biologics production machine producing failed products.</strong> Yielding ~$250K in annual savings. Responsibilities include (but are not limited to):
                 <ul style="list-style:none; margin-top:8px; padding-left:16px;">
-                  <li style="padding:4px 0 4px 16px; font-size:12px; color:var(--mid); position:relative;"><span style="position:absolute;left:0;color:var(--accent);">→</span> Designed (SolidWorks) a biocompatible press-fit alignment fixture to eliminate substrate yaw.</li>
-                  <li style="padding:4px 0 4px 16px; font-size:12px; color:var(--mid); position:relative;"><span style="position:absolute;left:0;color:var(--accent);">→</span> Executed PID adjustments (using the Ziegler-Nicholas method) to stabilize the electromechanical dispense system flow rate.</li>
-                  <li style="padding:4px 0 4px 16px; font-size:12px; color:var(--mid); position:relative;"><span style="position:absolute;left:0;color:var(--accent);">→</span> Optimized nozzle pressure (test method development) to achieve a narrower, controlled spray pattern.</li>
+                  <li style="padding:4px 0 4px 16px; font-size:12px; color:var(--mid); position:relative;"><span style="position:absolute;left:0;color:var(--accent);">→</span> Designed (SolidWorks) a press-fit alignment fixture to eliminate substrate lateral drift.</li>
+                  <li style="padding:4px 0 4px 16px; font-size:12px; color:var(--mid); position:relative;"><span style="position:absolute;left:0;color:var(--accent);">→</span> Executed PID adjustments (using the Ziegler-Nichols method) to correct and stabilize electromechanical dispense system flow rate.</li>
+                  <li style="padding:4px 0 4px 16px; font-size:12px; color:var(--mid); position:relative;"><span style="position:absolute;left:0;color:var(--accent);">→</span> Conducted engineering studies to optimize dispense nozzle pressure for a narrower, controlled spray pattern.</li>
+                <li style="padding:4px 0 4px 16px; font-size:12px; color:var(--mid); position:relative;"><span style="position:absolute;left:0;color:var(--accent);">→</span> Managed complete cross-functional process validation timeline and execution.</li>
                 </ul>
               </li>
               <li><strong>Led site-wide campaign manufacturing process initiative for biologics manufacturing:</strong> increasing daily production capacity by 200%.
                 <ul style="list-style:none; margin-top:8px; padding-left:16px;">
                   <li style="padding:4px 0 4px 16px; font-size:12px; color:var(--mid); position:relative;"><span style="position:absolute;left:0;color:var(--accent);">→</span> Led/executed cross-functional feasibility testing (test method development, test execution, statistical analysis, and documentation).</li>
                   <li style="padding:4px 0 4px 16px; font-size:12px; color:var(--mid); position:relative;"><span style="position:absolute;left:0;color:var(--accent);">→</span> Led/executed performance qualification (protocol/report generation, change order process in eQMS).</li>
-                  <li style="padding:4px 0 4px 16px; font-size:12px; color:var(--mid); position:relative;"><span style="position:absolute;left:0;color:var(--accent);">→</span> Executed document redlines (manufacturing procedure [MP], work instructions [WI], device history record [DHR]) and conducted operator training.</li>
+                  <li style="padding:4px 0 4px 16px; font-size:12px; color:var(--mid); position:relative;"><span style="position:absolute;left:0;color:var(--accent);">→</span> Led/executed document redlines (manufacturing procedure (MP), work instructions (WI), device history record (DHR)) and conducted operator training.</li>
                 </ul>
               </li>
               <li><strong>Led cross-functional risk assessment for raw material utilization change,</strong> reducing scrap rate from 23.1% to 3.5% (~85% reduction), yielding ~$98K in annual savings.</li>
-              <li><strong>Primary sustaining engineering lead for biologics production:</strong> coordinating with third-party vendors to resolve and document risk assessments for lab equipment failures (pumps, autoclaves, fridges) and performing GDP audits for manufacturing DHRs and forms.</li>
+              <li><strong>Primary sustaining engineering lead for biologics production:</strong>
+              <ul style="list-style:none; margin-top:8px; padding-left:16px;">
+                <li style="padding:4px 0 4px 16px; font-size:12px; color:var(--mid); position:relative;"><span style="position:absolute;left:0;color:var(--accent);">→</span> Coordinating with third party vendors to resolve and document risk assessments for lab equipment failures (pumps, autoclaves, fridges).</li>
+              </ul>
+            </li>
 </ul>
           </div>
         </div>
