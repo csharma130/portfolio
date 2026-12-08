@@ -604,9 +604,10 @@
       </div>
       <div class="projects-grid">
         <div class="project-card reveal">
-          <div class="project-img" style="position:relative; height:220px; overflow:hidden;">
-            <img src="isometric.png" alt="Isometric view of the robotic arm assembly in SolidWorks" style="width:100%; height:100%; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('isometric.png')">
+          <div class="project-img" style="position:relative; overflow:hidden; background:#ece6d8; height:auto; display:block;">
+            <img src="isometric.png" alt="Isometric view of the robotic arm assembly in SolidWorks" style="width:100%; height:auto; max-height:440px; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('isometric.png')">
             <!-- MAIN BUILD PHOTO: replace the blank div above with an <img> of the latest build -->
+            <div style="font-size:11px; color:var(--muted); padding:8px 12px; background:var(--bg); border-top:1px solid var(--border); line-height:1.5;">Current build. The finished design is in progress.</div>
           </div>
           <div class="project-num">P1</div>
           <div class="project-title">4-DOF Robotic Arm</div>
@@ -631,8 +632,8 @@
           <p class="project-desc" style="margin-top:8px;">
             <strong style="color:var(--text);">1.</strong> Sourcing compatible power components required significant research. The servos needed a power distribution block rated for the correct amperage and voltage, which took time to identify. This also required a barrel jack adapter to step down wall AC power to the DC voltage the servos needed, and a screw terminal barrel jack adapter to properly couple the AC adapter to the power distribution block — each component had to be verified for compatibility before the system could be powered safely.
           </p>
-                    <div style="margin:12px 0 16px; height:220px; overflow:hidden; border:1px solid var(--border); background:#ece6d8;">
-            <video src="robotic arm servo test.mp4" style="width:100%; height:100%; object-fit:contain;" controls></video>
+                    <div style="margin:12px 0 16px; overflow:hidden; border:1px solid var(--border); background:#ece6d8;">
+            <video src="robotic arm servo test.mp4" style="width:100%; height:auto; max-height:440px; object-fit:contain;" controls></video>
           </div>
             </div></div>
           </div>
@@ -798,10 +799,10 @@
           <div class="project-outcome">&#8599; In Progress &middot; Personal Build</div>
         </div>
         <div class="project-card reveal">
-          <div class="project-img" style="position:relative; height:220px; overflow:hidden;">
-            <div class="slideshow" id="rccar-slides" style="display:flex; transition:transform 0.4s ease; height:100%;">
-              <img src="rc%20car%20picture.png" style="min-width:100%; height:100%; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('rc%20car%20picture.png')">
-              <video src="rc car demonstration.mp4" style="min-width:100%; height:100%; object-fit:contain; background:#ece6d8; cursor:pointer;" controls></video>
+          <div class="project-img" style="position:relative; overflow:hidden; background:#ece6d8; height:auto; display:block;">
+            <div class="slideshow" id="rccar-slides" style="display:flex; transition:transform 0.4s ease; align-items:center;">
+              <img src="rc%20car%20picture.png" style="min-width:100%; height:auto; max-height:440px; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('rc%20car%20picture.png')">
+              <video src="rc car demonstration.mp4" style="min-width:100%; height:auto; max-height:440px; object-fit:contain; background:#ece6d8; cursor:pointer;" controls></video>
             </div>
             <button onclick="slideShow('rccar-slides', -1)" style="position:absolute;left:8px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#fff;border:none;padding:8px 12px;cursor:pointer;font-size:16px;">&#8592;</button>
             <button onclick="slideShow('rccar-slides', 1)" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#fff;border:none;padding:8px 12px;cursor:pointer;font-size:16px;">&#8594;</button>
@@ -861,11 +862,11 @@
       </div>
       <div class="projects-grid">
         <div class="project-card reveal">
-          <div class="project-img" style="position:relative; height:220px; overflow:hidden;">
-            <div class="slideshow" id="rechar-slides" style="display:flex; transition:transform 0.4s ease; height:100%;">
-              <img src="unnamed.png" style="min-width:100%; height:100%; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('unnamed.png')">
-              <img src="unnamed-4.png" style="min-width:100%; height:100%; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('unnamed-4.png')">
-              <img src="3d printed tool.png" style="min-width:100%; height:100%; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('3d printed tool.png')">
+          <div class="project-img" style="position:relative; overflow:hidden; background:#ece6d8; height:auto; display:block;">
+            <div class="slideshow" id="rechar-slides" style="display:flex; transition:transform 0.4s ease; align-items:center;">
+              <img src="unnamed.png" style="min-width:100%; height:auto; max-height:440px; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('unnamed.png')">
+              <img src="unnamed-4.png" style="min-width:100%; height:auto; max-height:440px; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('unnamed-4.png')">
+              <img src="3d printed tool.png" style="min-width:100%; height:auto; max-height:440px; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('3d printed tool.png')">
             </div>
             <button onclick="slideShow('rechar-slides', -1)" style="position:absolute;left:8px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#fff;border:none;padding:8px 12px;cursor:pointer;font-size:16px;">&#8592;</button>
             <button onclick="slideShow('rechar-slides', 1)" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#fff;border:none;padding:8px 12px;cursor:pointer;font-size:16px;">&#8594;</button>
@@ -899,11 +900,11 @@
           <div class="project-outcome">↗ Process Development · <span style="color:var(--accent);">Characterization</span> · ASP</div>
         </div>
         <div class="project-card reveal">
-          <div class="project-img" style="position:relative; height:220px; overflow:hidden;">
-            <div class="slideshow" id="autoclave-slides" style="display:flex; transition:transform 0.4s ease; height:100%;">
-              <img src="autoclave1.png" style="min-width:100%; height:100%; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('autoclave1.png')">
-              <img src="autoclave2.png" style="min-width:100%; height:100%; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('autoclave2.png')">
-              <img src="autoclave3.png" style="min-width:100%; height:100%; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('autoclave3.png')">
+          <div class="project-img" style="position:relative; overflow:hidden; background:#ece6d8; height:auto; display:block;">
+            <div class="slideshow" id="autoclave-slides" style="display:flex; transition:transform 0.4s ease; align-items:center;">
+              <img src="autoclave1.png" style="min-width:100%; height:auto; max-height:440px; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('autoclave1.png')">
+              <img src="autoclave2.png" style="min-width:100%; height:auto; max-height:440px; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('autoclave2.png')">
+              <img src="autoclave3.png" style="min-width:100%; height:auto; max-height:440px; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('autoclave3.png')">
             </div>
             <button onclick="slideShow('autoclave-slides', -1)" style="position:absolute;left:8px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#fff;border:none;padding:8px 12px;cursor:pointer;font-size:16px;">&#8592;</button>
             <button onclick="slideShow('autoclave-slides', 1)" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#fff;border:none;padding:8px 12px;cursor:pointer;font-size:16px;">&#8594;</button>
@@ -944,8 +945,8 @@
       </div>
       <div class="projects-grid" style="grid-template-columns: 1fr;">
         <div class="project-card reveal">
-          <div class="project-img" style="position:relative; height:220px; overflow:hidden;">
-            <img src="senior design poster.png" style="width:100%; height:100%; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('senior design poster.png')">
+          <div class="project-img" style="position:relative; overflow:hidden; background:#ece6d8; height:auto; display:block;">
+            <img src="senior design poster.png" style="width:100%; height:auto; max-height:440px; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('senior design poster.png')">
           </div>
           <div class="project-num">01</div>
           <div class="project-title">Neonatal Surfactant Delivery Device</div>
