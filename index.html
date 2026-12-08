@@ -59,7 +59,7 @@
     .nav-links a:hover { color: var(--accent); }
 
     /* ── HERO ── */
-    .ecg { position:absolute; left:0; right:0; bottom:48px; width:100%; height:60px; opacity:.6; pointer-events:none; }
+    .ecg { position:absolute; left:0; right:0; bottom:48px; width:100%; height:70px; opacity:.85; pointer-events:none; display:block; }
     .ecg path { stroke-dasharray:2400; stroke-dashoffset:2400; animation: ecgdraw 3.2s ease-out .4s forwards; }
     @keyframes ecgdraw { to { stroke-dashoffset:0; } }
     @media (prefers-reduced-motion: reduce) { .ecg path { animation:none; stroke-dashoffset:0; } }
@@ -531,9 +531,7 @@
 
   <!-- HERO -->
   <section id="hero">
-    <svg class="ecg" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 30 H380 L398 30 L410 12 L424 48 L438 4 L452 56 L466 30 H600 L616 30 L628 22 L640 30 H1200" fill="none" stroke="#c0392b" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-    </svg>
+    <canvas class="ecg" id="ecgCanvas" aria-hidden="true"></canvas>
     <div class="bg-grid"></div>
     <div class="hero-grid">
       <div>
@@ -867,7 +865,7 @@
             </table>
           </div>
           <p class="project-desc" style="margin-top:16px;">
-            <strong style="color:var(--text);">Motion preview:</strong> A side view built from the same skeleton lengths (L_turret 94 mm, L_upper 70 mm, L_fore 70 mm, L_hand 90 mm), carrying the 80 g rubber duck payload.
+            <strong style="color:var(--text);">Motion preview:</strong> A side view built from the same skeleton lengths (L_turret 94 mm, L_upper 70 mm, L_fore 70 mm, L_hand 90 mm), carrying the 80 g rubber duck payload. Move the sliders to operate the arm yourself, or press Auto motion to let it run.
           </p>
           <div style="margin:12px 0 16px; padding:16px; border:1px solid var(--border); background:var(--bg);">
             <svg id="armAnim" viewBox="0 -30 520 330" style="width:100%; height:auto; display:block;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated robotic arm with a swiveling turret holding a rubber duck">
@@ -900,34 +898,63 @@
               <text id="tFore" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--muted)">L_fore</text>
               <text id="tHand" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--muted)">L_hand</text>
             </svg>
+            <div id="armControls" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px 20px; margin-top:14px; padding-top:14px; border-top:1px solid var(--border);">
+              <label style="font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);">Turret swivel <span id="vSw" style="color:var(--text); float:right;"></span><input id="cSw" type="range" min="-60" max="60" step="1" style="width:100%; accent-color:var(--accent); margin-top:6px;"></label>
+              <label style="font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);">Shoulder <span id="vSh" style="color:var(--text); float:right;"></span><input id="cSh" type="range" min="10" max="90" step="1" style="width:100%; accent-color:var(--accent); margin-top:6px;"></label>
+              <label style="font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);">Elbow <span id="vEl" style="color:var(--text); float:right;"></span><input id="cEl" type="range" min="-130" max="-10" step="1" style="width:100%; accent-color:var(--accent); margin-top:6px;"></label>
+              <label style="font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);">Wrist <span id="vWr" style="color:var(--text); float:right;"></span><input id="cWr" type="range" min="-90" max="40" step="1" style="width:100%; accent-color:var(--accent); margin-top:6px;"></label>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:14px;">
+              <div style="font-size:12px; color:var(--mid);">Reach from base axis: <strong id="vReach" style="color:var(--text);"></strong> <span id="vWarn" style="color:var(--accent); margin-left:10px;"></span></div>
+              <button type="button" id="armAuto" style="font-family:'Inter',sans-serif; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); background:none; border:1px solid var(--accent); padding:6px 12px; cursor:pointer;">Auto motion</button>
+            </div>
             <script>
             (function(){
               var S=1.2, sx=130, sy=280-94*S, L1=70*S, L2=70*S;
               var $=function(i){return document.getElementById(i);};
-              var svg=$('armAnim'), running=true, reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+              var svg=$('armAnim'), running=true, manual=false, r=Math.PI/180;
+              var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
               function set(el,x1,y1,x2,y2){el.setAttribute('x1',x1);el.setAttribute('y1',y1);el.setAttribute('x2',x2);el.setAttribute('y2',y2);}
               function dot(el,x,y){el.setAttribute('cx',x);el.setAttribute('cy',y);}
               function lab(el,x,y,nx,ny){el.setAttribute('x',x+nx*28);el.setAttribute('y',y+ny*28+3);}
-              function draw(t){
-                var r=Math.PI/180;
-                var phi=(40*Math.sin(0.45*t))*r, k=Math.cos(phi);
-                var a1=(55+20*Math.sin(t))*r, a2=a1+(-55+20*Math.sin(1.3*t+1))*r, a3=a2+(-25+15*Math.sin(.8*t+2))*r;
+              function render(sw,sh,el,wr){
+                var phi=sw*r, k=Math.cos(phi);
+                var a1=sh*r, a2=a1+el*r, a3=a2+wr*r;
                 var x1=sx+k*L1*Math.cos(a1), y1=sy-L1*Math.sin(a1);
                 var x2=x1+k*L2*Math.cos(a2), y2=y1-L2*Math.sin(a2);
                 var psi=Math.atan2(-Math.sin(a3), k*Math.cos(a3))/r;
                 set($('aUpper'),sx,sy,x1,y1); set($('aFore'),x1,y1,x2,y2);
                 $('aGrip').setAttribute('transform','translate('+x2+','+y2+') rotate('+psi+')');
-                set($('aPointer'),130,268,130+40*k*Math.cos(0)+0,268-8*Math.sin(phi));
+                set($('aPointer'),130,268,130+40*k,268-8*Math.sin(phi));
                 dot($('aJ1'),sx,sy); dot($('aJ2'),x1,y1); dot($('aJ3'),x2,y2);
                 lab($('tUpper'),(sx+x1)/2,(sy+y1)/2,-Math.sin(a1),-Math.cos(a1));
                 lab($('tFore'),(x1+x2)/2,(y1+y2)/2,-Math.sin(a2),-Math.cos(a2));
                 var pr=psi*r, hx=x2+Math.cos(pr)*24, hy=y2+Math.sin(pr)*24;
                 lab($('tHand'),hx,hy,-Math.sin(pr)*1.1,Math.cos(pr)*1.1);
+                var reach=70*Math.cos(a1)+70*Math.cos(a2)+90*Math.cos(a3);
+                $('vReach').textContent=Math.round(Math.abs(reach))+' mm';
+                var lowY=Math.max(y2+Math.sin(pr)*90*S, y2+Math.sin(pr)*130);
+                $('vWarn').textContent=(y2>268||lowY>276)?'Contacts surface: limit joint travel (URS-09)':'';
+                $('vSw').textContent=Math.round(sw)+'\u00b0'; $('vSh').textContent=Math.round(sh)+'\u00b0'; $('vEl').textContent=Math.round(el)+'\u00b0'; $('vWr').textContent=Math.round(wr)+'\u00b0';
               }
-              draw(0);
-              if(reduce) return;
-              var t0=null;
-              function tick(ts){ if(t0===null)t0=ts; if(running) draw((ts-t0)/1000*0.9); requestAnimationFrame(tick); }
+              var ids=['cSw','cSh','cEl','cWr'];
+              function fromSliders(){ render(+$('cSw').value,+$('cSh').value,+$('cEl').value,+$('cWr').value); }
+              function setSliders(a){ ids.forEach(function(id,n){ $(id).value=a[n]; }); }
+              function auto(t){
+                var sw=40*Math.sin(0.45*t), sh=55+20*Math.sin(t), el=-55+20*Math.sin(1.3*t+1), wr=-25+15*Math.sin(.8*t+2);
+                setSliders([sw,sh,el,wr]); render(sw,sh,el,wr);
+              }
+              function goManual(){ manual=true; $('armAuto').style.opacity='1'; fromSliders(); }
+              ids.forEach(function(id){ $(id).addEventListener('input',goManual); });
+              $('armAuto').addEventListener('click',function(){ manual=false; });
+              auto(0);
+              if(reduce){ manual=true; return; }
+              var t0=null, tp=0, last=null;
+              function tick(ts){
+                if(last===null) last=ts; var dt=(ts-last)/1000; last=ts;
+                if(running && !manual){ tp+=dt*0.9; auto(tp); }
+                requestAnimationFrame(tick);
+              }
               requestAnimationFrame(tick);
               if('IntersectionObserver' in window){ new IntersectionObserver(function(e){running=e[0].isIntersecting;}).observe(svg); }
             })();
@@ -1309,6 +1336,47 @@ document.querySelectorAll('.collapse-head').forEach(function(b){
     b.setAttribute('aria-expanded',o);
   });
 });
+</script>
+<script>
+(function(){
+  var c=document.getElementById('ecgCanvas'); if(!c) return;
+  var ctx=c.getContext('2d'), W=0, H=0, dpr=window.devicePixelRatio||1, run=true;
+  var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){ W=c.clientWidth; H=c.clientHeight; c.width=W*dpr; c.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  size(); window.addEventListener('resize',size);
+  var P=300; // pixels per beat
+  function wave(x){
+    var t=((x%P)+P)%P/P, y=0;
+    function g(m,w,a){return a*Math.exp(-Math.pow((t-m)/w,2));}
+    y+=g(.18,.03,.10);   // P wave
+    y+=g(.30,.008,-.14); // Q
+    y+=g(.33,.009,1);    // R
+    y+=g(.365,.010,-.32);// S
+    y+=g(.58,.05,.22);   // T wave
+    return y;
+  }
+  function draw(cur){
+    ctx.clearRect(0,0,W,H);
+    var base=H*0.62, amp=H*0.55, gap=36;
+    ctx.lineWidth=1.8; ctx.lineCap='round'; ctx.strokeStyle='#c0392b';
+    for(var x=1;x<W;x+=2){
+      var d=(cur-x+W)%W;           // distance behind the sweep head
+      if(d<0 || (W-d)<gap) continue; // erase gap ahead of head
+      ctx.globalAlpha=Math.max(0.04,1-d/(W*0.85));
+      ctx.beginPath();
+      ctx.moveTo(x-2,base-wave(x-2)*amp);
+      ctx.lineTo(x,base-wave(x)*amp);
+      ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+    var hx=cur%W; ctx.fillStyle='#e0605f'; ctx.beginPath(); ctx.arc(hx,base-wave(hx)*amp,3,0,6.283); ctx.fill();
+  }
+  if(reduce){ draw(W*0.9); return; }
+  var last=null, cur=0, speed=170; // px per second
+  function tick(ts){ if(last===null) last=ts; var dt=(ts-last)/1000; last=ts; if(run){ cur=(cur+speed*dt)%W; draw(cur);} requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(e){run=e[0].isIntersecting;}).observe(c); }
+})();
 </script>
 </body>
 </html>
