@@ -10,14 +10,14 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #f5f1e8;
-      --surface: #ece6d8;
-      --border: #d8d0bd;
-      --accent: #a3471f;
-      --accent2: #a3471f;
-      --text: #2b2620;
-      --muted: #a39c8a;
-      --mid: #6b6354;
+      --bg: #0e1319;
+      --surface: #141a22;
+      --border: #26303c;
+      --accent: #d9885b;
+      --accent2: #d9885b;
+      --text: #e8ebf0;
+      --muted: #6f7b8a;
+      --mid: #a2acb9;
     }
 
     html { scroll-behavior: smooth; }
@@ -36,7 +36,7 @@
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       display: flex; align-items: center; justify-content: space-between;
       padding: 20px 48px;
-      background: rgba(245,241,232,0.88);
+      background: rgba(14,19,25,0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -128,7 +128,7 @@
       transition: background 0.2s, color 0.2s;
       background: transparent;
     }
-    .btn:hover { background: var(--accent); color: #f5f1e8; }
+    .btn:hover { background: var(--accent); color: #0e1319; }
     .btn-ghost { border-color: var(--border); color: var(--mid); }
     .btn-ghost:hover { background: var(--surface); color: var(--text); }
 
@@ -165,8 +165,8 @@
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(43,38,32,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(43,38,32,0.03) 1px, transparent 1px);
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
       background-size: 60px 60px;
       pointer-events: none;
     }
@@ -290,6 +290,7 @@
       grid-template-columns: 1fr;
       gap: 24px;
     }
+    .collapse + .project-tags { margin-top:16px; }
     .collapse { margin-top:20px; border-top:1px solid var(--border); }
     .collapse-head { width:100%; display:flex; justify-content:space-between; align-items:center; background:none; border:none; padding:16px 0 12px; cursor:pointer; font-family:'Inter',sans-serif; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); text-align:left; }
     .collapse-head .chev { font-size:18px; font-weight:400; transition:transform .3s ease; }
@@ -604,8 +605,8 @@
       </div>
       <div class="projects-grid">
         <div class="project-card reveal">
-          <div class="project-img" style="position:relative; overflow:hidden; background:#ece6d8; height:auto; display:block;">
-            <img src="isometric.png" alt="Isometric view of the robotic arm assembly in SolidWorks" style="width:100%; height:auto; max-height:440px; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('isometric.png')">
+          <div class="project-img" style="position:relative; overflow:hidden; background:var(--surface); height:auto; display:block;">
+            <img src="isometric.png" alt="Isometric view of the robotic arm assembly in SolidWorks" style="width:100%; height:auto; max-height:440px; object-fit:contain; background:var(--surface); cursor:zoom-in;" onclick="openLightbox('isometric.png')">
             <!-- MAIN BUILD PHOTO: replace the blank div above with an <img> of the latest build -->
             <div style="font-size:11px; color:var(--muted); padding:8px 12px; background:var(--bg); border-top:1px solid var(--border); line-height:1.5;">Current build. The finished design is in progress.</div>
           </div>
@@ -632,7 +633,7 @@
           <p class="project-desc" style="margin-top:8px;">
             <strong style="color:var(--text);">1.</strong> Sourcing compatible power components required significant research. The servos needed a power distribution block rated for the correct amperage and voltage, which took time to identify. This also required a barrel jack adapter to step down wall AC power to the DC voltage the servos needed, and a screw terminal barrel jack adapter to properly couple the AC adapter to the power distribution block — each component had to be verified for compatibility before the system could be powered safely.
           </p>
-                    <div style="margin:12px 0 16px; overflow:hidden; border:1px solid var(--border); background:#ece6d8;">
+                    <div style="margin:12px 0 16px; overflow:hidden; border:1px solid var(--border); background:var(--surface);">
             <video src="robotic arm servo test.mp4" style="width:100%; height:auto; max-height:440px; object-fit:contain;" controls></video>
           </div>
             </div></div>
@@ -647,7 +648,7 @@
             <svg viewBox="0 0 640 300" style="width:100%; height:auto; display:block;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One skeleton part drives every part of the arm"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="var(--muted)" stroke-width="1.5"/></marker></defs><path d="M230 64 V82 H80 V98" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><path d="M290 64 V82 H240 V98" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><path d="M350 64 V82 H400 V98" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><path d="M410 64 V82 H560 V98" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><path d="M80 164 V208" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><text x="92" y="190" font-family="Inter,sans-serif" font-size="10" fill="var(--muted)">stands on</text><rect x="170" y="8" width="300" height="56" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/><text x="320.0" y="30" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">arm_skeleton</text><text x="320.0" y="47" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">One part holds every length as a global variable</text><rect x="10" y="100" width="140" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="80.0" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Turret</text><text x="80.0" y="139" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Holds servo 2</text><text x="80.0" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">L_turret 94 mm</text><rect x="170" y="100" width="140" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="240.0" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Upper arm</text><text x="240.0" y="139" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Carries servo 3</text><text x="240.0" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">L_upper 70 mm</text><rect x="330" y="100" width="140" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="400.0" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Forearm</text><text x="400.0" y="139" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Carries servo 4</text><text x="400.0" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">L_fore 70 mm</text><rect x="490" y="100" width="140" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="560.0" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Hand</text><text x="560.0" y="139" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Gripper, SG90</text><text x="560.0" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">L_hand 90 mm</text><rect x="10" y="210" width="140" height="78" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="80.0" y="232" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Base</text><text x="80.0" y="249" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">120 mm plate</text><text x="80.0" y="264" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">8 mm bearing</text><text x="80.0" y="279" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Hangs servo 1</text></svg>
           </div>
           <figure style="margin:12px 0 16px;">
-            <img src="globalvariables.png" alt="Global variables in the arm_skeleton part. Each length is defined once and drives every dependent part." style="width:100%; border:1px solid var(--border); background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('globalvariables.png')">
+            <img src="globalvariables.png" alt="Global variables in the arm_skeleton part. Each length is defined once and drives every dependent part." style="width:100%; border:1px solid var(--border); background:var(--surface); cursor:zoom-in;" onclick="openLightbox('globalvariables.png')">
             <figcaption style="font-size:11px; color:var(--muted); margin-top:6px; line-height:1.5;">Global variables in the arm_skeleton part. Each length is defined once and drives every dependent part.</figcaption>
           </figure>
           <p class="project-desc" style="margin-top:16px;">
@@ -783,7 +784,7 @@
             <strong style="color:var(--text);">2.</strong> I had to learn collision and interference detection, tools I had never used before. Reviewing a drawing by eye is not enough to confirm that a design is valid, since parts can overlap or bind in ways that are hard to see. These tools let me verify the assembly objectively, checking that components clear one another across the arm&rsquo;s range of motion before anything is built.
           </p>
           <figure style="margin:12px 0 16px;">
-            <img src="collisiondetection.png" alt="Collision and interference detection run on the assembly in SolidWorks." style="width:100%; border:1px solid var(--border); background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('collisiondetection.png')">
+            <img src="collisiondetection.png" alt="Collision and interference detection run on the assembly in SolidWorks." style="width:100%; border:1px solid var(--border); background:var(--surface); cursor:zoom-in;" onclick="openLightbox('collisiondetection.png')">
             <figcaption style="font-size:11px; color:var(--muted); margin-top:6px; line-height:1.5;">Collision and interference detection run on the assembly in SolidWorks.</figcaption>
           </figure>
           <!-- ADD MORE MECHANICAL DESIGN CONTENT HERE -->
@@ -799,10 +800,10 @@
           <div class="project-outcome">&#8599; In Progress &middot; Personal Build</div>
         </div>
         <div class="project-card reveal">
-          <div class="project-img" style="position:relative; overflow:hidden; background:#ece6d8; height:auto; display:block;">
+          <div class="project-img" style="position:relative; overflow:hidden; background:var(--surface); height:auto; display:block;">
             <div class="slideshow" id="rccar-slides" style="display:flex; transition:transform 0.4s ease; align-items:center;">
-              <img src="rc%20car%20picture.png" style="min-width:100%; height:auto; max-height:440px; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('rc%20car%20picture.png')">
-              <video src="rc car demonstration.mp4" style="min-width:100%; height:auto; max-height:440px; object-fit:contain; background:#ece6d8; cursor:pointer;" controls></video>
+              <img src="rc%20car%20picture.png" style="min-width:100%; height:auto; max-height:440px; object-fit:contain; background:var(--surface); cursor:zoom-in;" onclick="openLightbox('rc%20car%20picture.png')">
+              <video src="rc car demonstration.mp4" style="min-width:100%; height:auto; max-height:440px; object-fit:contain; background:var(--surface); cursor:pointer;" controls></video>
             </div>
             <button onclick="slideShow('rccar-slides', -1)" style="position:absolute;left:8px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#fff;border:none;padding:8px 12px;cursor:pointer;font-size:16px;">&#8592;</button>
             <button onclick="slideShow('rccar-slides', 1)" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#fff;border:none;padding:8px 12px;cursor:pointer;font-size:16px;">&#8594;</button>
@@ -862,11 +863,11 @@
       </div>
       <div class="projects-grid">
         <div class="project-card reveal">
-          <div class="project-img" style="position:relative; overflow:hidden; background:#ece6d8; height:auto; display:block;">
+          <div class="project-img" style="position:relative; overflow:hidden; background:var(--surface); height:auto; display:block;">
             <div class="slideshow" id="rechar-slides" style="display:flex; transition:transform 0.4s ease; align-items:center;">
-              <img src="unnamed.png" style="min-width:100%; height:auto; max-height:440px; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('unnamed.png')">
-              <img src="unnamed-4.png" style="min-width:100%; height:auto; max-height:440px; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('unnamed-4.png')">
-              <img src="3d printed tool.png" style="min-width:100%; height:auto; max-height:440px; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('3d printed tool.png')">
+              <img src="unnamed.png" style="min-width:100%; height:auto; max-height:440px; object-fit:contain; background:var(--surface); cursor:zoom-in;" onclick="openLightbox('unnamed.png')">
+              <img src="unnamed-4.png" style="min-width:100%; height:auto; max-height:440px; object-fit:contain; background:var(--surface); cursor:zoom-in;" onclick="openLightbox('unnamed-4.png')">
+              <img src="3d printed tool.png" style="min-width:100%; height:auto; max-height:440px; object-fit:contain; background:var(--surface); cursor:zoom-in;" onclick="openLightbox('3d printed tool.png')">
             </div>
             <button onclick="slideShow('rechar-slides', -1)" style="position:absolute;left:8px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#fff;border:none;padding:8px 12px;cursor:pointer;font-size:16px;">&#8592;</button>
             <button onclick="slideShow('rechar-slides', 1)" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#fff;border:none;padding:8px 12px;cursor:pointer;font-size:16px;">&#8594;</button>
@@ -900,11 +901,11 @@
           <div class="project-outcome">↗ Process Development · <span style="color:var(--accent);">Characterization</span> · ASP</div>
         </div>
         <div class="project-card reveal">
-          <div class="project-img" style="position:relative; overflow:hidden; background:#ece6d8; height:auto; display:block;">
+          <div class="project-img" style="position:relative; overflow:hidden; background:var(--surface); height:auto; display:block;">
             <div class="slideshow" id="autoclave-slides" style="display:flex; transition:transform 0.4s ease; align-items:center;">
-              <img src="autoclave1.png" style="min-width:100%; height:auto; max-height:440px; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('autoclave1.png')">
-              <img src="autoclave2.png" style="min-width:100%; height:auto; max-height:440px; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('autoclave2.png')">
-              <img src="autoclave3.png" style="min-width:100%; height:auto; max-height:440px; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('autoclave3.png')">
+              <img src="autoclave1.png" style="min-width:100%; height:auto; max-height:440px; object-fit:contain; background:var(--surface); cursor:zoom-in;" onclick="openLightbox('autoclave1.png')">
+              <img src="autoclave2.png" style="min-width:100%; height:auto; max-height:440px; object-fit:contain; background:var(--surface); cursor:zoom-in;" onclick="openLightbox('autoclave2.png')">
+              <img src="autoclave3.png" style="min-width:100%; height:auto; max-height:440px; object-fit:contain; background:var(--surface); cursor:zoom-in;" onclick="openLightbox('autoclave3.png')">
             </div>
             <button onclick="slideShow('autoclave-slides', -1)" style="position:absolute;left:8px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#fff;border:none;padding:8px 12px;cursor:pointer;font-size:16px;">&#8592;</button>
             <button onclick="slideShow('autoclave-slides', 1)" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#fff;border:none;padding:8px 12px;cursor:pointer;font-size:16px;">&#8594;</button>
@@ -945,8 +946,8 @@
       </div>
       <div class="projects-grid" style="grid-template-columns: 1fr;">
         <div class="project-card reveal">
-          <div class="project-img" style="position:relative; overflow:hidden; background:#ece6d8; height:auto; display:block;">
-            <img src="senior design poster.png" style="width:100%; height:auto; max-height:440px; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('senior design poster.png')">
+          <div class="project-img" style="position:relative; overflow:hidden; background:var(--surface); height:auto; display:block;">
+            <img src="senior design poster.png" style="width:100%; height:auto; max-height:440px; object-fit:contain; background:var(--surface); cursor:zoom-in;" onclick="openLightbox('senior design poster.png')">
           </div>
           <div class="project-num">01</div>
           <div class="project-title">Neonatal Surfactant Delivery Device</div>
