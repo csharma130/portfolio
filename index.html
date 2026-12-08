@@ -59,6 +59,10 @@
     .nav-links a:hover { color: var(--accent); }
 
     /* ── HERO ── */
+    .ecg { position:absolute; left:0; right:0; bottom:48px; width:100%; height:60px; opacity:.6; pointer-events:none; }
+    .ecg path { stroke-dasharray:2400; stroke-dashoffset:2400; animation: ecgdraw 3.2s ease-out .4s forwards; }
+    @keyframes ecgdraw { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion: reduce) { .ecg path { animation:none; stroke-dashoffset:0; } }
     #hero {
       min-height: 100vh;
       display: flex; align-items: center;
@@ -283,9 +287,17 @@
     #projects { background: var(--surface); }
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 2px;
+      grid-template-columns: 1fr;
+      gap: 24px;
     }
+    .collapse { margin-top:20px; border-top:1px solid var(--border); }
+    .collapse-head { width:100%; display:flex; justify-content:space-between; align-items:center; background:none; border:none; padding:16px 0 12px; cursor:pointer; font-family:'Inter',sans-serif; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); text-align:left; }
+    .collapse-head .chev { font-size:18px; font-weight:400; transition:transform .3s ease; }
+    .collapse.open .chev { transform:rotate(45deg); }
+    .collapse-body { max-height:0; overflow:hidden; position:relative; transition:max-height .5s ease; }
+    .collapse:not(.open):hover .collapse-body { max-height:90px; }
+    .collapse:not(.open):hover .collapse-body::after { content:""; position:absolute; left:0; right:0; bottom:0; height:60px; background:linear-gradient(transparent, var(--bg)); pointer-events:none; }
+    .collapse.open .collapse-body { max-height:6000px; }
     .project-card {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -507,6 +519,9 @@
 
   <!-- HERO -->
   <section id="hero">
+    <svg class="ecg" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 30 H380 L398 30 L410 12 L424 48 L438 4 L452 56 L466 30 H600 L616 30 L628 22 L640 30 H1200" fill="none" stroke="#c0392b" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+    </svg>
     <div class="bg-grid"></div>
     <div class="hero-grid">
       <div>
@@ -590,69 +605,17 @@
       <div class="projects-grid">
         <div class="project-card reveal">
           <div class="project-img" style="position:relative; height:220px; overflow:hidden;">
-            <div class="slideshow" id="rccar-slides" style="display:flex; transition:transform 0.4s ease; height:100%;">
-              <img src="rc%20car%20picture.png" style="min-width:100%; height:100%; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('rc%20car%20picture.png')">
-              <video src="rc car demonstration.mp4" style="min-width:100%; height:100%; object-fit:contain; background:#ece6d8; cursor:pointer;" controls></video>
-            </div>
-            <button onclick="slideShow('rccar-slides', -1)" style="position:absolute;left:8px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#fff;border:none;padding:8px 12px;cursor:pointer;font-size:16px;">&#8592;</button>
-            <button onclick="slideShow('rccar-slides', 1)" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#fff;border:none;padding:8px 12px;cursor:pointer;font-size:16px;">&#8594;</button>
-            <div id="rccar-dots" style="position:absolute;bottom:8px;width:100%;display:flex;justify-content:center;gap:6px;">
-              <span onclick="goToSlide('rccar-slides','rccar-dots',0)" style="width:8px;height:8px;border-radius:50%;background:var(--accent);cursor:pointer;"></span>
-              <span onclick="goToSlide('rccar-slides','rccar-dots',1)" style="width:8px;height:8px;border-radius:50%;background:var(--border);cursor:pointer;"></span>
-            </div>
+            <img src="isometric.png" alt="Isometric view of the robotic arm assembly in SolidWorks" style="width:100%; height:100%; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('isometric.png')">
+            <!-- MAIN BUILD PHOTO: replace the blank div above with an <img> of the latest build -->
           </div>
           <div class="project-num">P1</div>
-          <div class="project-title">Line-Following RC Car</div>
-          <p class="project-desc">
-            Built a 4-motor Arduino-based line-following robot. Configured power distribution across a microcontroller, L293D motor driver, and IR sensor array. Diagnosed and resolved hardware faults including wiring issues, voltage drop, and driver-library compatibility through systematic testing.
-          </p>
-          <p class="project-desc" style="margin-top:16px;">
-            <strong style="color:var(--text);">Components:</strong>
-          </p>
-          <ul style="list-style:none; margin-top:8px; margin-bottom:16px;">
-            <li style="font-size:12px; color:var(--mid); padding:6px 0 6px 20px; position:relative; border-bottom:1px solid var(--border); line-height:1.7;"><span style="position:absolute;left:0;color:var(--accent);">→</span> <strong style="color:var(--text);">DC Motors</strong> — hobbyist-recommended motors selected because the application only required simple rotational drive; no need for more complex servo or stepper motor control.</li>
-            <li style="font-size:12px; color:var(--mid); padding:6px 0 6px 20px; position:relative; border-bottom:1px solid var(--border); line-height:1.7;"><span style="position:absolute;left:0;color:var(--accent);">→</span> <strong style="color:var(--text);">L293D Motor Driver</strong> — capable of independently controlling all four DC motors, making it the right fit for a 4-motor drive configuration.</li>
-            <li style="font-size:12px; color:var(--mid); padding:6px 0 6px 20px; position:relative; border-bottom:1px solid var(--border); line-height:1.7;"><span style="position:absolute;left:0;color:var(--accent);">→</span> <strong style="color:var(--text);">Arduino Uno (Elegoo Dupe)</strong> — chosen over the official board for cost savings while retaining identical functionality for this application.</li>
-            <li style="font-size:12px; color:var(--mid); padding:6px 0 6px 20px; position:relative; border-bottom:1px solid var(--border); line-height:1.7;"><span style="position:absolute;left:0;color:var(--accent);">→</span> <strong style="color:var(--text);">IR Sensors</strong> — selected based on research confirming they were sufficient for line-following at this scale; a more expensive sensor offered no meaningful advantage for this use case.</li>
-            <li style="font-size:12px; color:var(--mid); padding:6px 0 6px 20px; position:relative; line-height:1.7;"><span style="position:absolute;left:0;color:var(--accent);">→</span> <strong style="color:var(--text);">Cardboard Chassis</strong> — used as a resourceful first-iteration frame. A future iteration would use a PETG 3D printed chassis, as the cardboard sagged under the weight of the microcontroller and motor driver. PETG offers the rigidity needed to support the electronics while remaining lightweight and impact-resistant.</li>
-          </ul>
-          <p class="project-desc" style="margin-top:16px;">
-            <strong style="color:var(--text);">Key Engineering Challenges:</strong>
-          </p>
-          <p class="project-desc" style="margin-top:8px;">
-            <strong style="color:var(--text);">1.</strong> IR sensors were producing erratic, unstable readings that prevented consistent line detection. Wrote a dedicated test script to methodically evaluate each sensor individually, which allowed fine-tuning of sensitivity thresholds and precise sensor positioning. This process also revealed how to account for interference from ambient lighting and surface reflections, ensuring the sensors only responded to the intended line.
-          </p>
-          <p class="project-desc" style="margin-top:8px;">
-            <strong style="color:var(--text);">2.</strong> All four wheels were rotating in inconsistent directions. The root cause was improper motor wiring at the terminal blocks on the L293D motor driver. Rewiring the terminals to the correct configuration resolved the issue immediately and restored proper directional control across all four motors.
-          </p>
-          <p class="project-desc" style="margin-top:8px;">
-            <strong style="color:var(--text);">3.</strong> Motors were not receiving enough power to turn. The original power source did not account for the saturation voltage drop across the L293D motor driver, meaning the voltage available at the motors fell below the minimum needed for rotation. Increasing the supply voltage provided enough headroom to exceed the driver's saturation voltage, allowing the motors to operate correctly.
-          </p>
-
-          <div class="project-tags">
-            <span class="tag">Arduino</span>
-            <span class="tag">Embedded Systems</span>
-            <span class="tag">Motor Control</span>
-            <span class="tag">IR Sensors</span>
-            <span class="tag">Hardware Debugging</span>
-          </div>
-          <div class="project-outcome">&#8599; Completed &middot; Personal Build</div>
-        </div>
-        <div class="project-card reveal">
-          <div class="project-img" style="position:relative; height:220px; overflow:hidden;">
-            <!-- MAIN BUILD PHOTO: replace this comment with an <img> of the latest build -->
-          </div>
-          <div class="project-num">P2</div>
           <div class="project-title">4-DOF Robotic Arm</div>
           <p class="project-desc">
-            Building a 4 degree-of-freedom robotic arm to develop hands-on hardware design, embedded systems, and mechanical prototyping skills. Currently in the mechanical design phase.
+            Taking a 4 degree-of-freedom robotic arm completely from ideation to prototype, translating voice of customer inputs into formal engineering requirements that will be tested on the final prototype to verify the design meets user needs. All project documentation (parts, spec sheets, videos, and test records) is managed in a design history file on my laptop, which tracks every document relating to the arm. Currently in the middle of mechanical design, finishing the prototype mechanical design.
           </p>
-          <p class="project-desc" style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border);">
-            <strong style="color:var(--accent); letter-spacing:.08em; text-transform:uppercase; font-size:12px;">Electronics &amp; Power</strong>
-          </p>
-          <div style="margin:12px 0 4px; height:220px; overflow:hidden; border:1px solid var(--border); background:#ece6d8;">
-            <video src="robotic arm servo test.mp4" style="width:100%; height:100%; object-fit:contain;" controls></video>
-          </div>
+                    <div class="collapse">
+            <button type="button" class="collapse-head" aria-expanded="false"><span>Electronics &amp; Power</span><span class="chev">+</span></button>
+            <div class="collapse-body"><div class="collapse-inner">
           <p class="project-desc" style="margin-top:16px;">
             <strong style="color:var(--text);">Components:</strong>
           </p>
@@ -668,15 +631,24 @@
           <p class="project-desc" style="margin-top:8px;">
             <strong style="color:var(--text);">1.</strong> Sourcing compatible power components required significant research. The servos needed a power distribution block rated for the correct amperage and voltage, which took time to identify. This also required a barrel jack adapter to step down wall AC power to the DC voltage the servos needed, and a screw terminal barrel jack adapter to properly couple the AC adapter to the power distribution block — each component had to be verified for compatibility before the system could be powered safely.
           </p>
-          <p class="project-desc" style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border);">
-            <strong style="color:var(--accent); letter-spacing:.08em; text-transform:uppercase; font-size:12px;">Mechanical Design</strong>
-          </p>
+                    <div style="margin:12px 0 16px; height:220px; overflow:hidden; border:1px solid var(--border); background:#ece6d8;">
+            <video src="robotic arm servo test.mp4" style="width:100%; height:100%; object-fit:contain;" controls></video>
+          </div>
+            </div></div>
+          </div>
+          <div class="collapse">
+            <button type="button" class="collapse-head" aria-expanded="false"><span>Mechanical Design</span><span class="chev">+</span></button>
+            <div class="collapse-body"><div class="collapse-inner">
           <p class="project-desc" style="margin-top:8px;">
             <strong style="color:var(--text);">Architecture:</strong> All geometry comes from one skeleton part, so changing one length moves every part that follows it.
           </p>
           <div style="margin:12px 0 16px; padding:16px; border:1px solid var(--border); background:var(--bg);">
             <svg viewBox="0 0 640 300" style="width:100%; height:auto; display:block;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One skeleton part drives every part of the arm"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="var(--muted)" stroke-width="1.5"/></marker></defs><path d="M230 64 V82 H80 V98" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><path d="M290 64 V82 H240 V98" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><path d="M350 64 V82 H400 V98" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><path d="M410 64 V82 H560 V98" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><path d="M80 164 V208" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><text x="92" y="190" font-family="Inter,sans-serif" font-size="10" fill="var(--muted)">stands on</text><rect x="170" y="8" width="300" height="56" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/><text x="320.0" y="30" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">arm_skeleton</text><text x="320.0" y="47" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">One part holds every length as a global variable</text><rect x="10" y="100" width="140" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="80.0" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Turret</text><text x="80.0" y="139" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Holds servo 2</text><text x="80.0" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">L_turret 94 mm</text><rect x="170" y="100" width="140" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="240.0" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Upper arm</text><text x="240.0" y="139" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Carries servo 3</text><text x="240.0" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">L_upper 70 mm</text><rect x="330" y="100" width="140" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="400.0" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Forearm</text><text x="400.0" y="139" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Carries servo 4</text><text x="400.0" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">L_fore 70 mm</text><rect x="490" y="100" width="140" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="560.0" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Hand</text><text x="560.0" y="139" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Gripper, SG90</text><text x="560.0" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">L_hand 90 mm</text><rect x="10" y="210" width="140" height="78" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="80.0" y="232" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Base</text><text x="80.0" y="249" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">120 mm plate</text><text x="80.0" y="264" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">8 mm bearing</text><text x="80.0" y="279" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Hangs servo 1</text></svg>
           </div>
+          <figure style="margin:12px 0 16px;">
+            <img src="globalvariables.png" alt="Global variables in the arm_skeleton part. Each length is defined once and drives every dependent part." style="width:100%; border:1px solid var(--border); background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('globalvariables.png')">
+            <figcaption style="font-size:11px; color:var(--muted); margin-top:6px; line-height:1.5;">Global variables in the arm_skeleton part. Each length is defined once and drives every dependent part.</figcaption>
+          </figure>
           <p class="project-desc" style="margin-top:16px;">
             <strong style="color:var(--text);">Requirements:</strong> The duck sets the payload, and the payload sets the servo and link sizes.
           </p>
@@ -800,7 +772,22 @@
             <img src="your%20image.png" alt="Description" style="width:100%; border:1px solid var(--border); cursor:zoom-in;" onclick="openLightbox(this.src)">
           </div>
           -->
+          <p class="project-desc" style="margin-top:16px;">
+            <strong style="color:var(--text);">Key Engineering Challenges:</strong>
+          </p>
+          <p class="project-desc" style="margin-top:8px;">
+            <strong style="color:var(--text);">1.</strong> The design process is intentionally meticulous so that the design is future proof. Every dimension is driven from a single skeleton part, and each requirement is tied to the lengths and loads that follow from it. When one element of the design changes, such as the payload, a servo, or a link length, the dependent parts update with it and the change can be made quickly without rebuilding the model. This upfront structure takes more time than drawing each part independently, but it keeps later revisions fast and controlled.
+          </p>
+          <p class="project-desc" style="margin-top:8px;">
+            <strong style="color:var(--text);">2.</strong> I had to learn collision and interference detection, tools I had never used before. Reviewing a drawing by eye is not enough to confirm that a design is valid, since parts can overlap or bind in ways that are hard to see. These tools let me verify the assembly objectively, checking that components clear one another across the arm&rsquo;s range of motion before anything is built.
+          </p>
+          <figure style="margin:12px 0 16px;">
+            <img src="collisiondetection.png" alt="Collision and interference detection run on the assembly in SolidWorks." style="width:100%; border:1px solid var(--border); background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('collisiondetection.png')">
+            <figcaption style="font-size:11px; color:var(--muted); margin-top:6px; line-height:1.5;">Collision and interference detection run on the assembly in SolidWorks.</figcaption>
+          </figure>
           <!-- ADD MORE MECHANICAL DESIGN CONTENT HERE -->
+            </div></div>
+          </div>
           <div class="project-tags">
             <span class="tag">SolidWorks</span>
             <span class="tag">Arduino</span>
@@ -810,10 +797,61 @@
           </div>
           <div class="project-outcome">&#8599; In Progress &middot; Personal Build</div>
         </div>
+        <div class="project-card reveal">
+          <div class="project-img" style="position:relative; height:220px; overflow:hidden;">
+            <div class="slideshow" id="rccar-slides" style="display:flex; transition:transform 0.4s ease; height:100%;">
+              <img src="rc%20car%20picture.png" style="min-width:100%; height:100%; object-fit:contain; background:#ece6d8; cursor:zoom-in;" onclick="openLightbox('rc%20car%20picture.png')">
+              <video src="rc car demonstration.mp4" style="min-width:100%; height:100%; object-fit:contain; background:#ece6d8; cursor:pointer;" controls></video>
+            </div>
+            <button onclick="slideShow('rccar-slides', -1)" style="position:absolute;left:8px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#fff;border:none;padding:8px 12px;cursor:pointer;font-size:16px;">&#8592;</button>
+            <button onclick="slideShow('rccar-slides', 1)" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#fff;border:none;padding:8px 12px;cursor:pointer;font-size:16px;">&#8594;</button>
+            <div id="rccar-dots" style="position:absolute;bottom:8px;width:100%;display:flex;justify-content:center;gap:6px;">
+              <span onclick="goToSlide('rccar-slides','rccar-dots',0)" style="width:8px;height:8px;border-radius:50%;background:var(--accent);cursor:pointer;"></span>
+              <span onclick="goToSlide('rccar-slides','rccar-dots',1)" style="width:8px;height:8px;border-radius:50%;background:var(--border);cursor:pointer;"></span>
+            </div>
+          </div>
+          <div class="project-num">P2</div>
+          <div class="project-title">Line-Following RC Car</div>
+          <p class="project-desc">
+            Built a 4-motor Arduino-based line-following robot. Configured power distribution across a microcontroller, L293D motor driver, and IR sensor array. Diagnosed and resolved hardware faults including wiring issues, voltage drop, and driver-library compatibility through systematic testing.
+          </p>
+          <p class="project-desc" style="margin-top:16px;">
+            <strong style="color:var(--text);">Components:</strong>
+          </p>
+          <ul style="list-style:none; margin-top:8px; margin-bottom:16px;">
+            <li style="font-size:12px; color:var(--mid); padding:6px 0 6px 20px; position:relative; border-bottom:1px solid var(--border); line-height:1.7;"><span style="position:absolute;left:0;color:var(--accent);">→</span> <strong style="color:var(--text);">DC Motors</strong> — hobbyist-recommended motors selected because the application only required simple rotational drive; no need for more complex servo or stepper motor control.</li>
+            <li style="font-size:12px; color:var(--mid); padding:6px 0 6px 20px; position:relative; border-bottom:1px solid var(--border); line-height:1.7;"><span style="position:absolute;left:0;color:var(--accent);">→</span> <strong style="color:var(--text);">L293D Motor Driver</strong> — capable of independently controlling all four DC motors, making it the right fit for a 4-motor drive configuration.</li>
+            <li style="font-size:12px; color:var(--mid); padding:6px 0 6px 20px; position:relative; border-bottom:1px solid var(--border); line-height:1.7;"><span style="position:absolute;left:0;color:var(--accent);">→</span> <strong style="color:var(--text);">Arduino Uno (Elegoo Dupe)</strong> — chosen over the official board for cost savings while retaining identical functionality for this application.</li>
+            <li style="font-size:12px; color:var(--mid); padding:6px 0 6px 20px; position:relative; border-bottom:1px solid var(--border); line-height:1.7;"><span style="position:absolute;left:0;color:var(--accent);">→</span> <strong style="color:var(--text);">IR Sensors</strong> — selected based on research confirming they were sufficient for line-following at this scale; a more expensive sensor offered no meaningful advantage for this use case.</li>
+            <li style="font-size:12px; color:var(--mid); padding:6px 0 6px 20px; position:relative; line-height:1.7;"><span style="position:absolute;left:0;color:var(--accent);">→</span> <strong style="color:var(--text);">Cardboard Chassis</strong> — used as a resourceful first-iteration frame. A future iteration would use a PETG 3D printed chassis, as the cardboard sagged under the weight of the microcontroller and motor driver. PETG offers the rigidity needed to support the electronics while remaining lightweight and impact-resistant.</li>
+          </ul>
+          <p class="project-desc" style="margin-top:16px;">
+            <strong style="color:var(--text);">Key Engineering Challenges:</strong>
+          </p>
+          <p class="project-desc" style="margin-top:8px;">
+            <strong style="color:var(--text);">1.</strong> IR sensors were producing erratic, unstable readings that prevented consistent line detection. Wrote a dedicated test script to methodically evaluate each sensor individually, which allowed fine-tuning of sensitivity thresholds and precise sensor positioning. This process also revealed how to account for interference from ambient lighting and surface reflections, ensuring the sensors only responded to the intended line.
+          </p>
+          <p class="project-desc" style="margin-top:8px;">
+            <strong style="color:var(--text);">2.</strong> All four wheels were rotating in inconsistent directions. The root cause was improper motor wiring at the terminal blocks on the L293D motor driver. Rewiring the terminals to the correct configuration resolved the issue immediately and restored proper directional control across all four motors.
+          </p>
+          <p class="project-desc" style="margin-top:8px;">
+            <strong style="color:var(--text);">3.</strong> Motors were not receiving enough power to turn. The original power source did not account for the saturation voltage drop across the L293D motor driver, meaning the voltage available at the motors fell below the minimum needed for rotation. Increasing the supply voltage provided enough headroom to exceed the driver's saturation voltage, allowing the motors to operate correctly.
+          </p>
+
+          <div class="project-tags">
+            <span class="tag">Arduino</span>
+            <span class="tag">Embedded Systems</span>
+            <span class="tag">Motor Control</span>
+            <span class="tag">IR Sensors</span>
+            <span class="tag">Hardware Debugging</span>
+          </div>
+          <div class="project-outcome">&#8599; Completed &middot; Personal Build</div>
+        </div>
       </div>
     </div>
   </section>
 
+  
   <!-- WORK PROJECTS -->
   <section id="projects" style="background:var(--bg);">
     <div class="section-inner">
@@ -1116,5 +1154,13 @@
     <button class="lightbox-close" onclick="closeLightbox()">×</button>
     <img id="lightbox-img" src="" alt="Full size image">
   </div>
+<script>
+document.querySelectorAll('.collapse-head').forEach(function(b){
+  b.addEventListener('click',function(){
+    var c=b.parentElement, o=c.classList.toggle('open');
+    b.setAttribute('aria-expanded',o);
+  });
+});
+</script>
 </body>
 </html>
