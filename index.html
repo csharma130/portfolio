@@ -299,7 +299,7 @@
     .collapse:not(.open):hover .collapse-body { max-height:90px; }
     .collapse:not(.open):hover .collapse-body::after { content:""; position:absolute; left:0; right:0; bottom:0; height:60px; background:linear-gradient(transparent, var(--bg)); pointer-events:none; }
     .collapse.open .collapse-body { max-height:6000px; }
-    .flow { display:grid; grid-template-columns:repeat(6,1fr); gap:0; margin:20px 0 8px; padding:20px 8px 16px; border:1px solid var(--border); background:var(--bg); }
+    .flow { display:grid; grid-template-columns:repeat(7,1fr); gap:0; margin:20px 0 8px; padding:20px 8px 16px; border:1px solid var(--border); background:var(--bg); }
     .flow-step { position:relative; text-align:center; padding:0 6px; }
     .flow-step:not(:last-child)::after { content:""; position:absolute; top:15px; left:calc(50% + 20px); right:calc(-50% + 20px); height:2px; background:var(--border); }
     .flow-step.done:not(:last-child)::after { background:var(--accent); }
@@ -615,7 +615,7 @@
       <div class="projects-grid">
         <div class="project-card reveal">
           <div class="project-img" style="position:relative; overflow:hidden; background:var(--surface); height:auto; display:block;">
-            <img src="isometric.png" alt="Isometric view of the robotic arm assembly in SolidWorks" style="width:100%; height:auto; max-height:440px; object-fit:contain; background:var(--surface); cursor:zoom-in;" onclick="openLightbox('isometric.png')">
+            <img src="isometric2.png" alt="Isometric view of the robotic arm assembly in SolidWorks" style="width:100%; height:auto; max-height:440px; object-fit:contain; background:var(--surface); cursor:zoom-in;" onclick="openLightbox('isometric2.png')">
             <!-- MAIN BUILD PHOTO: replace the blank div above with an <img> of the latest build -->
             <div style="font-size:11px; color:var(--muted); padding:8px 12px; background:var(--bg); border-top:1px solid var(--border); line-height:1.5;">Current build. The finished design is in progress.</div>
           </div>
@@ -625,13 +625,14 @@
             I am building this robotic arm to get acquainted with surgical robotics, taking it through the full medtech design process from ideation to a finished prototype. The path runs from voice of customer to a user requirement specification (URS) and requirements traceability matrix (RTM), then simulation, drawings, and 3D printed prototypes. Each prototype is tested to confirm the design meets its requirements, and once a functioning prototype is proven, I will design enclosures and finish the build. All project documentation (parts, spec sheets, videos, and test records) is managed in a design history file on my laptop, which tracks every document relating to the arm.<br><br>
             <strong style="color:var(--text);">Status:</strong> URS, traceability matrix, and electronics and power design are complete. Currently in the middle of mechanical design, finishing the prototype mechanical design.
           </p>
-                    <div class="flow" role="img" aria-label="Design process: Voice of Customer, URS, RTM complete; Simulation and Drawings in progress; 3D Print and Test, Enclosure and Finish upcoming">
+                    <div class="flow" role="img" aria-label="Design process: Voice of Customer, URS, RTM complete; dFMEA in progress as a living document; Simulation and Drawings in progress; 3D Print and Test, Enclosure and Finish upcoming">
             <div class="flow-step done"><div class="flow-dot">&#10003;</div><div class="flow-name">Voice of Customer</div><div class="flow-state">Complete</div></div>
             <div class="flow-step done"><div class="flow-dot">&#10003;</div><div class="flow-name">URS</div><div class="flow-state">Complete</div></div>
             <div class="flow-step done"><div class="flow-dot">&#10003;</div><div class="flow-name">RTM</div><div class="flow-state">Complete</div></div>
-            <div class="flow-step now"><div class="flow-dot">4</div><div class="flow-name">Simulation &amp; Drawings</div><div class="flow-state">In progress</div></div>
-            <div class="flow-step next"><div class="flow-dot">5</div><div class="flow-name">3D Print &amp; Test</div><div class="flow-state">Upcoming</div></div>
-            <div class="flow-step next"><div class="flow-dot">6</div><div class="flow-name">Enclosure &amp; Finish</div><div class="flow-state">Upcoming</div></div>
+            <div class="flow-step now"><div class="flow-dot">4</div><div class="flow-name">dFMEA</div><div class="flow-state">Living document</div></div>
+            <div class="flow-step now"><div class="flow-dot">5</div><div class="flow-name">Simulation &amp; Drawings</div><div class="flow-state">In progress</div></div>
+            <div class="flow-step next"><div class="flow-dot">6</div><div class="flow-name">3D Print &amp; Test</div><div class="flow-state">Upcoming</div></div>
+            <div class="flow-step next"><div class="flow-dot">7</div><div class="flow-name">Enclosure &amp; Finish</div><div class="flow-state">Upcoming</div></div>
           </div>
           <div class="collapse">
             <button type="button" class="collapse-head" aria-expanded="false"><span>VoC, URS &amp; RTM</span><span class="chev">+</span></button>
@@ -760,6 +761,14 @@
               </tbody>
             </table>
           </div>
+            </div></div>
+          </div>
+          <div class="collapse">
+            <button type="button" class="collapse-head" aria-expanded="false"><span>dFMEA</span><span class="chev">+</span></button>
+            <div class="collapse-body"><div class="collapse-inner">
+          <p class="project-desc" style="margin-top:8px;">
+            <strong style="color:var(--text);">Status: In progress.</strong> The design failure mode and effects analysis (dFMEA) for the arm is a living document. It will be updated throughout the design as new failure modes are identified and risk controls are added to the requirements.
+          </p>
             </div></div>
           </div>
           <div class="collapse">
@@ -1070,6 +1079,13 @@
           <figure style="margin:12px 0 16px;">
             <img src="collisiondetection.png" alt="Collision and interference detection run on the assembly in SolidWorks." style="width:100%; border:1px solid var(--border); background:var(--surface); cursor:zoom-in;" onclick="openLightbox('collisiondetection.png')">
             <figcaption style="font-size:11px; color:var(--muted); margin-top:6px; line-height:1.5;">Collision and interference detection run on the assembly in SolidWorks.</figcaption>
+          </figure>
+          <p class="project-desc" style="margin-top:8px;">
+            <strong style="color:var(--text);">3.</strong> The gripper could not be driven directly by the servo, so I designed a gear train in SolidWorks that couples the SG90 servo to the gripper mechanism. The gears transfer the servo&rsquo;s rotation into jaw motion, which gives the SG90 positive control of the gripper. Designing the gears meant sizing them to mesh correctly and fit within the gripper envelope, rather than relying on a direct linkage.
+          </p>
+          <figure style="margin:12px 0 16px;">
+            <img src="solidworkstoolbox.png" alt="Gear design in SolidWorks that couples the SG90 servo to the gripper mechanism." style="width:100%; border:1px solid var(--border); background:var(--surface); cursor:zoom-in;" onclick="openLightbox('solidworkstoolbox.png')">
+            <figcaption style="font-size:11px; color:var(--muted); margin-top:6px; line-height:1.5;">Gear design in SolidWorks. The gears couple the SG90 servo to the gripper mechanism.</figcaption>
           </figure>
           <!-- ADD MORE MECHANICAL DESIGN CONTENT HERE -->
             </div></div>
