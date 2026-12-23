@@ -615,15 +615,16 @@
       <div class="projects-grid">
         <div class="project-card reveal">
           <div class="project-img" style="position:relative; overflow:hidden; background:var(--surface); height:auto; display:block;">
-            <img src="isometric2.png" alt="Isometric view of the robotic arm assembly in SolidWorks" style="width:100%; height:auto; max-height:440px; object-fit:contain; background:var(--surface); cursor:zoom-in;" onclick="openLightbox('isometric2.png')">
+            <img src="isometric3.png" alt="Isometric view of the robotic arm assembly in SolidWorks" style="width:100%; height:auto; max-height:440px; object-fit:contain; background:var(--surface); cursor:zoom-in;" onclick="openLightbox('isometric3.png')">
             <!-- MAIN BUILD PHOTO: replace the blank div above with an <img> of the latest build -->
             <div style="font-size:11px; color:var(--muted); padding:8px 12px; background:var(--bg); border-top:1px solid var(--border); line-height:1.5;">Current build. The finished design is in progress.</div>
           </div>
           <div class="project-num">P1</div>
           <div class="project-title">4-DOF Robotic Arm</div>
           <p class="project-desc">
-            I am building this robotic arm to get acquainted with surgical robotics, taking it through the full medtech design process from ideation to a finished prototype. The path runs from voice of customer to a user requirement specification (URS) and requirements traceability matrix (RTM), then simulation, drawings, and 3D printed prototypes. Each prototype is tested to confirm the design meets its requirements, and once a functioning prototype is proven, I will design enclosures and finish the build. All project documentation (parts, spec sheets, videos, and test records) is managed in a design history file on my laptop, which tracks every document relating to the arm.<br><br>
-            <strong style="color:var(--text);">Status:</strong> URS, traceability matrix, and electronics and power design are complete. Currently in the middle of mechanical design, finishing the prototype mechanical design.
+            I am building this robotic arm to get acquainted with surgical and minimally invasive devices, taking it through the full medtech design process from ideation to a finished prototype. The path runs from voice of customer to a user requirement specification (URS) and requirements traceability matrix (RTM), then simulation, drawings, and 3D printed prototypes. Each prototype is tested to confirm the design meets its requirements, and once a functioning prototype is proven, I will design enclosures and finish the build. All project documentation (parts, spec sheets, videos, and test records) is managed in a design history file on my laptop, which tracks every document relating to the arm.<br><br>
+            <strong style="color:var(--text);">Status:</strong> URS, traceability matrix, and electronics and power design are complete. Currently in mechanical design, working on the gripper. Once the gripper is finished, the prototype mechanical design will be complete.<br><br>
+            <strong style="color:var(--text);">Future plan:</strong> Once the current design is verified, I plan to add electromyography (EMG) control so the arm can be driven by muscle signals. This will take the project through revising an existing design, similar to a post-launch design change, with the requirements, risk analysis, and verification updated to match.
           </p>
                     <div class="flow" role="img" aria-label="Design process: Voice of Customer, URS, RTM complete; dFMEA in progress as a living document; Simulation and Drawings in progress; 3D Print and Test, Enclosure and Finish upcoming">
             <div class="flow-step done"><div class="flow-dot">&#10003;</div><div class="flow-name">Voice of Customer</div><div class="flow-state">Complete</div></div>
@@ -641,7 +642,7 @@
             <span class="tag">Design Controls</span>
           </div>
           <p class="project-desc" style="margin-top:8px;">
-            <strong style="color:var(--text);">Voice of Customer (VoC):</strong> The customer is the project owner as the primary user. The need: a robot that can freely move a rubber duck around with no issues. That need was broken down into the user requirements below, covering pickup, secure hold, repeatable placement, and safe, reliable motion.
+            <strong style="color:var(--text);">Voice of Customer (VoC):</strong> The customer is the project owner (me) as the primary user. The need: a robot that can freely move a rubber duck around with no issues. That need was broken down into the user requirements below, covering pickup, secure hold, repeatable placement, and safe, reliable motion.
           </p>
           <p class="project-desc" style="margin-top:8px;">
             <strong style="color:var(--text);">User Requirements Specification:</strong> User needs for the arm, defined by the project owner as the primary user. These drive the engineering requirements, design, and verification testing.
@@ -673,7 +674,7 @@
                 </tr>
                 <tr>
                   <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">URS-05</td>
-                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">The arm shall reach the workspace defined by the current design (about 230 mm from the base axis, TBC).</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">The arm shall reach the workspace defined by the current design.</td>
                 </tr>
                 <tr>
                   <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">URS-06</td>
@@ -692,14 +693,18 @@
                   <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">The arm shall limit its travel to avoid self-collision or damage.</td>
                 </tr>
                 <tr>
-                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--text); font-weight:600; white-space:nowrap;">URS-10</td>
-                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--mid);">The arm shall be serviceable, with parts that can be replaced individually.</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">URS-10</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">The arm shall be serviceable, with parts that can be replaced individually.</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--text); font-weight:600; white-space:nowrap;">URS-11</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--mid);">The arm shall be waterproof.</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p class="project-desc" style="margin-top:16px;">
-            <strong style="color:var(--text);">Requirements Traceability Matrix (RTM):</strong> Each user requirement is linked to the engineering requirements that cover it and the planned verification method. Verification is to be performed on the final prototype.
+            <strong style="color:var(--text);">Requirements Traceability Matrix (RTM):</strong> Each user requirement is linked to the engineering requirements that cover it and the planned verification method. Every requirement has a verification activity, which is one of three types: a technical test, an analysis that compares a variable against a standard, or an inspection. Verification is to be performed on the final prototype. The requirement numbers are not in order because I added requirements as the design progressed and skipped around.
           </p>
           <div style="overflow-x:auto; margin:12px 0 16px; border:1px solid var(--border);">
             <table style="width:100%; border-collapse:collapse;">
@@ -757,9 +762,14 @@
                   <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Test: command out-of-range positions and confirm the limits hold. CAD interference check.</td>
                 </tr>
                 <tr>
-                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--text); font-weight:600; white-space:nowrap;">URS-10</td>
-                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--mid);">REQ-15 Standard fasteners so each part can be replaced individually</td>
-                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--mid);">Inspection: replace one part without disturbing the others.</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">URS-10</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">REQ-15 Standard fasteners so each part can be replaced individually</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Inspection: replace one part without disturbing the others.</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--text); font-weight:600; white-space:nowrap;">URS-11</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--mid);">To be defined (waterproofing level)</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--mid);">To be defined once the requirement is set.</td>
                 </tr>
               </tbody>
             </table>
@@ -824,12 +834,59 @@
             <strong style="color:var(--text);">Architecture:</strong> All geometry comes from one skeleton part, so changing one length moves every part that follows it.
           </p>
           <div style="margin:12px 0 16px; padding:16px; border:1px solid var(--border); background:var(--bg);">
-            <svg viewBox="0 0 640 300" style="width:100%; height:auto; display:block;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One skeleton part drives every part of the arm"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="var(--muted)" stroke-width="1.5"/></marker></defs><path d="M230 64 V82 H80 V98" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><path d="M290 64 V82 H240 V98" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><path d="M350 64 V82 H400 V98" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><path d="M410 64 V82 H560 V98" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><path d="M80 164 V208" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><text x="92" y="190" font-family="Inter,sans-serif" font-size="10" fill="var(--muted)">stands on</text><rect x="170" y="8" width="300" height="56" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/><text x="320.0" y="30" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">arm_skeleton</text><text x="320.0" y="47" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">One part holds every length as a global variable</text><rect x="10" y="100" width="140" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="80.0" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Turret</text><text x="80.0" y="139" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Holds servo 2</text><text x="80.0" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">L_turret 94 mm</text><rect x="170" y="100" width="140" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="240.0" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Upper arm</text><text x="240.0" y="139" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Carries servo 3</text><text x="240.0" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">L_upper 70 mm</text><rect x="330" y="100" width="140" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="400.0" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Forearm</text><text x="400.0" y="139" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Carries servo 4</text><text x="400.0" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">L_fore 70 mm</text><rect x="490" y="100" width="140" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="560.0" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Hand</text><text x="560.0" y="139" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Gripper, SG90</text><text x="560.0" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">L_hand 90 mm</text><rect x="10" y="210" width="140" height="78" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="80.0" y="232" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Base</text><text x="80.0" y="249" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">120 mm plate</text><text x="80.0" y="264" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">8 mm bearing</text><text x="80.0" y="279" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Hangs servo 1</text></svg>
+            <svg viewBox="0 0 640 300" style="width:100%; height:auto; display:block;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One skeleton part drives every part of the arm"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="var(--muted)" stroke-width="1.5"/></marker></defs><path d="M230 64 V82 H80 V98" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><path d="M290 64 V82 H240 V98" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><path d="M350 64 V82 H400 V98" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><path d="M410 64 V82 H560 V98" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><path d="M80 164 V208" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><text x="92" y="190" font-family="Inter,sans-serif" font-size="10" fill="var(--muted)">stands on</text><rect x="170" y="8" width="300" height="56" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/><text x="320.0" y="30" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">arm_skeleton</text><text x="320.0" y="47" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">One part holds every length as a global variable</text><rect x="10" y="100" width="140" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="80.0" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Turret</text><text x="80.0" y="139" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Holds servo 2</text><text x="80.0" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">L_turret 94 mm</text><rect x="170" y="100" width="140" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="240.0" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Upper arm</text><text x="240.0" y="139" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Carries servo 3</text><text x="240.0" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">L_upper 70 mm</text><rect x="330" y="100" width="140" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="400.0" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Forearm</text><text x="400.0" y="139" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Carries servo 4</text><text x="400.0" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">L_forearm 70 mm</text><rect x="490" y="100" width="140" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="560.0" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Hand</text><text x="560.0" y="139" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Bolts to servo 4 horn</text><text x="560.0" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">L_hand 90 mm (derived)</text><rect x="10" y="210" width="140" height="78" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="80.0" y="232" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Base</text><text x="80.0" y="249" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">120 mm plate</text><text x="80.0" y="264" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">8 mm bearing</text><text x="80.0" y="279" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">Hangs servo 1</text><path d="M560 164 V208" fill="none" stroke="var(--muted)" stroke-width="1" marker-end="url(#ah)"/><text x="572" y="190" font-family="Inter,sans-serif" font-size="10" fill="var(--muted)">ends with</text><rect x="490" y="210" width="140" height="78" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/><text x="560.0" y="232" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Gripper</text><text x="560.0" y="249" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">SG90, gear A drives B</text><text x="560.0" y="264" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">L_grip_pivot 40 mm</text><text x="560.0" y="279" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--mid)">L_finger 50 mm</text></svg>
           </div>
           <figure style="margin:12px 0 16px;">
-            <img src="globalvariables.png" alt="Global variables in the arm_skeleton part. Each length is defined once and drives every dependent part." style="width:100%; border:1px solid var(--border); background:var(--surface); cursor:zoom-in;" onclick="openLightbox('globalvariables.png')">
+            <img src="globalvariables2.png" alt="Global variables in the arm_skeleton part. Each length is defined once and drives every dependent part." style="width:100%; border:1px solid var(--border); background:var(--surface); cursor:zoom-in;" onclick="openLightbox('globalvariables2.png')">
             <figcaption style="font-size:11px; color:var(--muted); margin-top:6px; line-height:1.5;">Global variables in the arm_skeleton part. Each length is defined once and drives every dependent part.</figcaption>
           </figure>
+          <p class="project-desc" style="margin-top:16px;">
+            <strong style="color:var(--text);">Joints:</strong> Four revolute joints, plus a gripper that is not counted as a degree of freedom.
+          </p>
+          <div style="overflow-x:auto; margin:12px 0 16px; border:1px solid var(--border);">
+            <table style="width:100%; border-collapse:collapse;">
+              <thead>
+                <tr>
+                  <th style="padding:8px 10px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; text-align:left; color:var(--muted); border-bottom:1px solid var(--border);">#</th>
+                  <th style="padding:8px 10px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; text-align:left; color:var(--muted); border-bottom:1px solid var(--border);">Joint</th>
+                  <th style="padding:8px 10px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; text-align:left; color:var(--muted); border-bottom:1px solid var(--border);">Axis</th>
+                  <th style="padding:8px 10px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; text-align:left; color:var(--muted); border-bottom:1px solid var(--border);">Driven by</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">1</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:normal;">Base yaw</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Vertical, through the turret and bearing center</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">MG996R under the base plate. Its horn turns the 100 mm turret disc on the bearing.</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">2</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:normal;">Shoulder</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Horizontal, perpendicular to the arm plane</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">MG996R held in the turret plate.</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">3</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:normal;">Elbow</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Parallel to the shoulder axis</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">MG996R.</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">4</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:normal;">Wrist</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Parallel to the shoulder axis</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">MG996R. The hand base bolts to its horn.</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--text); font-weight:600; white-space:nowrap;">-</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--text); font-weight:600; white-space:normal;">Gripper (not counted as a DOF)</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--mid);">Gear pivots perpendicular to the hand plate</td>
+                  <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top;border-bottom:none; color:var(--mid);">SG90 turns gear A, which drives gear B.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <p class="project-desc" style="margin-top:16px;">
             <strong style="color:var(--text);">Requirements:</strong> The duck sets the payload, and the payload sets the servo and link sizes.
           </p>
@@ -847,7 +904,7 @@
               <tr>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">REQ-01</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600;">Payload</td>
-                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">80 g, 3 &times; 3 &times; 3 in (76 mm)</td>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">80 g, 76 mm (3 in) wide</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">The rubber duck</td>
               </tr>
               <tr>
@@ -876,7 +933,7 @@
               </tr>
               <tr>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600; white-space:nowrap;">REQ-06</td>
-                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600;">Upper arm and forearm (L_upper, L_fore)</td>
+                <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text); font-weight:600;">Upper arm and forearm (L_upper, L_forearm)</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">70 mm each</td>
                 <td style="padding:8px 10px; font-size:12px; line-height:1.6; border-bottom:1px solid var(--border); vertical-align:top; color:var(--mid);">Shoulder load about 3.6 kg&middot;cm</td>
               </tr>
@@ -890,7 +947,50 @@
             </table>
           </div>
           <p class="project-desc" style="margin-top:16px;">
-            <strong style="color:var(--text);">Motion preview:</strong> A side view built from the same skeleton lengths (L_turret 94 mm, L_upper 70 mm, L_fore 70 mm, L_hand 90 mm), carrying the 80 g rubber duck payload. Drag the view to rotate it, move the sliders to operate the arm yourself, or press Auto motion to let it run.
+            <strong style="color:var(--text);">Design rationale:</strong> How the arm was sized, in order. I started with the payload, an 80 g rubber duck that is 76 mm wide. Everything else follows from it.
+          </p>
+          <p class="project-desc" style="margin-top:12px;">
+            <strong style="color:var(--text);">1. Mass budget.</strong> I allowed 120 g at the tip, which is the duck plus about 40 g for the hand.
+          </p>
+          <p class="project-desc" style="margin-top:12px;">
+            <strong style="color:var(--text);">2. Torque check.</strong> Gravity pulls straight down, so a weight only twists a joint by its horizontal distance from that joint. For the shoulder, torque is the sum of each mass times its horizontal distance from the shoulder axis.
+          </p>
+          <p class="project-desc" style="margin-top:12px;">
+            Straight out is the worst case. The horizontal distance of anything out along the arm is the sum of the horizontal parts of each link before it. A link&rsquo;s horizontal part is its length times the cosine of its angle from horizontal, which is never more than its length. It equals its length only when the link is exactly horizontal. So every weight is at its farthest from the shoulder when every link lies flat and points the same way, which is the arm straight out. Bending any joint pulls some weights closer, so the load can only go down. Since all the weights peak in the same pose, the total peaks there too. With the elbow bent 90&deg; and the forearm pointing straight up, for example, the shoulder load drops from 4.2 kg&middot;cm to about 1.8 kg&middot;cm.
+          </p>
+          <p class="project-desc" style="margin-top:12px;">
+            The numbers, arm straight out (servos at 55 g each, links estimated at 20 g each):
+          </p>
+          <div style="overflow-x:auto; margin:12px 0 16px; border:1px solid var(--border);">
+            <table style="width:100%; border-collapse:collapse;">
+              <thead><tr><th style="padding:8px 10px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); border-bottom:1px solid var(--border); text-align:left;">Load</th><th style="padding:8px 10px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); border-bottom:1px solid var(--border); text-align:left;">Mass</th><th style="padding:8px 10px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); border-bottom:1px solid var(--border); text-align:left;">Distance from shoulder</th><th style="padding:8px 10px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); border-bottom:1px solid var(--border); text-align:left;">Torque (g&middot;cm)</th></tr></thead>
+              <tbody>
+<tr><td style="padding:8px 10px; font-size:12px; line-height:1.6; vertical-align:top; color:var(--mid); text-align:left; border-bottom:1px solid var(--border);">Upper arm</td><td style="padding:8px 10px; font-size:12px; line-height:1.6; vertical-align:top; color:var(--mid); text-align:left; border-bottom:1px solid var(--border);">20 g</td><td style="padding:8px 10px; font-size:12px; line-height:1.6; vertical-align:top; color:var(--mid); text-align:left; border-bottom:1px solid var(--border);">3.5 cm</td><td style="padding:8px 10px; font-size:12px; line-height:1.6; vertical-align:top; color:var(--mid); text-align:left; border-bottom:1px solid var(--border);">70</td></tr>
+<tr><td style="padding:8px 10px; font-size:12px; line-height:1.6; vertical-align:top; color:var(--mid); text-align:left; border-bottom:1px solid var(--border);">Elbow servo</td><td style="padding:8px 10px; font-size:12px; line-height:1.6; vertical-align:top; color:var(--mid); text-align:left; border-bottom:1px solid var(--border);">55 g</td><td style="padding:8px 10px; font-size:12px; line-height:1.6; vertical-align:top; color:var(--mid); text-align:left; border-bottom:1px solid var(--border);">7 cm</td><td style="padding:8px 10px; font-size:12px; line-height:1.6; vertical-align:top; color:var(--mid); text-align:left; border-bottom:1px solid var(--border);">385</td></tr>
+<tr><td style="padding:8px 10px; font-size:12px; line-height:1.6; vertical-align:top; color:var(--mid); text-align:left; border-bottom:1px solid var(--border);">Forearm</td><td style="padding:8px 10px; font-size:12px; line-height:1.6; vertical-align:top; color:var(--mid); text-align:left; border-bottom:1px solid var(--border);">20 g</td><td style="padding:8px 10px; font-size:12px; line-height:1.6; vertical-align:top; color:var(--mid); text-align:left; border-bottom:1px solid var(--border);">10.5 cm</td><td style="padding:8px 10px; font-size:12px; line-height:1.6; vertical-align:top; color:var(--mid); text-align:left; border-bottom:1px solid var(--border);">210</td></tr>
+<tr><td style="padding:8px 10px; font-size:12px; line-height:1.6; vertical-align:top; color:var(--mid); text-align:left; border-bottom:1px solid var(--border);">Wrist servo</td><td style="padding:8px 10px; font-size:12px; line-height:1.6; vertical-align:top; color:var(--mid); text-align:left; border-bottom:1px solid var(--border);">55 g</td><td style="padding:8px 10px; font-size:12px; line-height:1.6; vertical-align:top; color:var(--mid); text-align:left; border-bottom:1px solid var(--border);">14 cm</td><td style="padding:8px 10px; font-size:12px; line-height:1.6; vertical-align:top; color:var(--mid); text-align:left; border-bottom:1px solid var(--border);">770</td></tr>
+<tr><td style="padding:8px 10px; font-size:12px; line-height:1.6; vertical-align:top; color:var(--mid); text-align:left; border-bottom:1px solid var(--border);">Tip (duck + hand)</td><td style="padding:8px 10px; font-size:12px; line-height:1.6; vertical-align:top; color:var(--mid); text-align:left; border-bottom:1px solid var(--border);">120 g</td><td style="padding:8px 10px; font-size:12px; line-height:1.6; vertical-align:top; color:var(--mid); text-align:left; border-bottom:1px solid var(--border);">23 cm</td><td style="padding:8px 10px; font-size:12px; line-height:1.6; vertical-align:top; color:var(--mid); text-align:left; border-bottom:1px solid var(--border);">2,760</td></tr>
+<tr><td style="padding:8px 10px; font-size:12px; line-height:1.6; vertical-align:top; color:var(--text); text-align:left; border-bottom:none; font-weight:600;">Total</td><td style="padding:8px 10px; font-size:12px; line-height:1.6; vertical-align:top; color:var(--mid); text-align:left; border-bottom:none;"></td><td style="padding:8px 10px; font-size:12px; line-height:1.6; vertical-align:top; color:var(--mid); text-align:left; border-bottom:none;"></td><td style="padding:8px 10px; font-size:12px; line-height:1.6; vertical-align:top; color:var(--text); text-align:left; border-bottom:none; font-weight:600;">4,195 (about 4.2 kg&middot;cm)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="project-desc" style="margin-top:12px;">
+            The MG996R&rsquo;s stall torque is 9.4 kg&middot;cm, and I kept the working load under half of that (4.7 kg&middot;cm). Datasheet torque is a best case, motion adds load beyond the static calculation, and running near stall overheats hobby servos. The 70 mm upper arm and forearm came out of this check.
+          </p>
+          <p class="project-desc" style="margin-top:12px;">
+            <strong style="color:var(--text);">3. Skeleton first.</strong> I built one skeleton part that holds the arm&rsquo;s lengths as global variables (L_turret, L_upper, L_forearm, L_grip_pivot, L_finger). Every link follows it, so changing one number moves the whole arm.
+          </p>
+          <p class="project-desc" style="margin-top:12px;">
+            <strong style="color:var(--text);">4. Base up.</strong> I modeled the bearing stack and turret, then the upper arm and forearm, then the hand.
+          </p>
+          <p class="project-desc" style="margin-top:12px;">
+            <strong style="color:var(--text);">5. Gripper.</strong> The duck&rsquo;s width sets a 90 mm jaw opening. Two 20-tooth gears, driven by one SG90, open and close the fingers.
+          </p>
+          <p class="project-desc" style="margin-top:12px;">
+            The joint layout follows the human arm: shoulder, elbow, wrist. The lengths come from torque and reach calculations, not anatomy, because basing them on anatomy would complicate inverse kinematics later on.
+          </p>
+          <p class="project-desc" style="margin-top:16px;">
+            <strong style="color:var(--text);">Motion preview:</strong> A side view built from the same skeleton lengths (L_turret 94 mm, L_upper 70 mm, L_forearm 70 mm, L_hand 90 mm), carrying the 80 g rubber duck payload. Drag the view to rotate it, move the sliders to operate the arm yourself, or press Auto motion to let it run.
           </p>
           <div style="margin:12px 0 16px; padding:16px; border:1px solid var(--border); background:var(--bg);">
             <div id="arm3d" style="display:none; width:100%; height:380px; cursor:grab; touch-action:pan-y; position:relative;"></div>
@@ -921,7 +1021,7 @@
               <circle id="aJ3" r="6" fill="var(--bg)" stroke="var(--text)" stroke-width="2"/>
               <text x="108" y="222" text-anchor="end" font-family="Inter,sans-serif" font-size="10.5" fill="var(--muted)">L_turret 94 mm</text>
               <text id="tUpper" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--muted)">L_upper</text>
-              <text id="tFore" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--muted)">L_fore</text>
+              <text id="tFore" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--muted)">L_forearm</text>
               <text id="tHand" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--muted)">L_hand</text>
             </svg>
             <div id="armControls" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px 20px; margin-top:14px; padding-top:14px; border-top:1px solid var(--border);">
@@ -1097,7 +1197,7 @@
             <figcaption style="font-size:11px; color:var(--muted); margin-top:6px; line-height:1.5;">Collision and interference detection run on the assembly in SolidWorks.</figcaption>
           </figure>
           <p class="project-desc" style="margin-top:8px;">
-            <strong style="color:var(--text);">3.</strong> The gripper could not be driven directly by the servo, so I designed a gear train in SolidWorks that couples the SG90 servo to the gripper mechanism. The gears transfer the servo&rsquo;s rotation into jaw motion, which gives the SG90 positive control of the gripper. Designing the gears meant sizing them to mesh correctly and fit within the gripper envelope, rather than relying on a direct linkage.
+            <strong style="color:var(--text);">3.</strong> The gripper could not be driven directly by the servo, so I designed a gear train in SolidWorks that couples the SG90 servo to the gripper mechanism. The gears transfer the servo&rsquo;s rotation into jaw motion, which gives the SG90 control of the gripper. Designing the gears meant sizing them to mesh correctly and fit within the gripper envelope, rather than relying on a direct linkage.
           </p>
           <figure style="margin:12px 0 16px;">
             <img src="solidworkstoolbox.png" alt="Gear design in SolidWorks that couples the SG90 servo to the gripper mechanism." style="width:100%; border:1px solid var(--border); background:var(--surface); cursor:zoom-in;" onclick="openLightbox('solidworkstoolbox.png')">
